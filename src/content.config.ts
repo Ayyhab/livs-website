@@ -60,5 +60,14 @@ const news = defineCollection({
   }),
 });
 
-// [I WRITE] alumni: see docs/tasks/alumni-schema.md
-export const collections = { team, projects, news };
+const alumni = defineCollection({
+  loader: markdown('alumni'),
+  schema: z.strictObject({
+    name: z.string().min(1),
+    degree: z.string().min(1),
+    year: z.number().int(),
+    now: z.string().optional(),
+  }),
+});
+
+export const collections = { team, alumni, projects, news };
