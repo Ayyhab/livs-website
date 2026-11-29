@@ -1,0 +1,70 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+
+interface Props {
+  member: CollectionEntry<'team'>;
+}
+
+const { member } = Astro.props;
+const { name, role, photo, links } = member.data;
+const { Content } = await render(member);
+const labels = {
+  website: 'Website',
+  scholar: 'Scholar',
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+};
+const shown = Object.entries(labels).flatMap(([key, label]) => {
+  const url = links[key as keyof typeof links];
+  return url ? [{ label, url }] : [];
+});
+---
+
+<li class="card">
+  <Photo
+    src={photo}
+    alt={name}
+    ratio="4 / 5"
+    sizes="(max-width: 40rem) 100vw, (max-width: 56rem) 50vw, 15rem"
+  />
+  <h3>{name}</h3>
+  <p class="role">{role}</p>
+  <div class="bio">
+    <Content />
+  </div>
+  <p class="links">
+    {shown.length ? shown.map(({ label, url }) => <a href={url}>{label}</a>) : '[Links]'}
+  </p>
+</li>
+
+<style>
+  .card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    max-width: 24rem;
+  }
+
+  h3 {
+    margin-top: var(--space-3);
+  }
+
+  .role {
+    color: var(--color-muted);
+  }
+
+  .role,
+  .bio,
+  .links {
+    font-size: var(--text-secondary);
+    line-height: var(--leading-ui);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    margin-top: var(--space-1);
+  }
+</style>

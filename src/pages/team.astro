@@ -1,7 +1,137 @@
 ---
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import MemberCard from '../components/MemberCard.astro';
+import Photo from '../components/Photo.astro';
+
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const director = team.find((member) => member.data.director);
+const members = team.filter((member) => !member.data.director);
+const alumni = (await getCollection('alumni')).sort((a, b) => b.data.year - a.data.year);
+const Bio = director ? (await render(director)).Content : undefined;
 ---
 
 <Base title="Team">
   <h1>Team</h1>
+
+  {director && Bio && (
+    <section class="director" aria-labelledby="director">
+      <Photo
+        src={director.data.photo}
+        alt={director.data.name}
+        ratio="5 / 6"
+        sizes="15rem"
+        eager
+      />
+      <div class="director-text">
+        <h2 id="director">{director.data.name}</h2>
+        <p class="role">{director.data.role}</p>
+        <Bio />
+        <p class="links">
+          <span>[Email]</span>
+          {director.data.links.scholar ? (
+            <a href={director.data.links.scholar}>Google Scholar</a>
+          ) : (
+            <span>[Google Scholar]</span>
+          )}
+          <span>[CV (PDF)]</span>
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="members">
+    <h2 id="members">Researchers and students</h2>
+    <ul class="members list-reset">
+      {members.map((member) => (
+        <MemberCard member={member} />
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="alumni">
+    <h2 id="alumni">Alumni</h2>
+    <ul class="alumni list-reset">
+      {alumni.length ? (
+        alumni.map(({ data }) => (
+          <li>
+            {data.name}, {data.degree}, {data.year}.{data.now && ` Now at ${data.now}.`}
+          </li>
+        ))
+      ) : (
+        <li>[Alumni to be added]</li>
+      )}
+    </ul>
+  </section>
 </Base>
+
+<style>
+  h1 {
+    margin-bottom: var(--space-8);
+  }
+
+  section + section {
+    margin-top: var(--section-gap);
+  }
+
+  .director {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-9);
+    align-items: start;
+  }
+
+  .director-text {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 47rem;
+  }
+
+  .director h2 {
+    font-size: var(--text-h2-small);
+  }
+
+  .role {
+    color: var(--color-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+    font-size: 1rem;
+  }
+
+  .members {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-9) var(--space-8);
+    margin-top: var(--space-7);
+  }
+
+  .alumni {
+    margin-top: var(--space-4);
+  }
+
+  .alumni li {
+    padding-block: var(--space-3);
+    border-top: var(--border-hairline);
+  }
+
+  @media (max-width: 56rem) {
+    .members {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .director,
+    .members {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .director :global(.photo) {
+      max-width: 15rem;
+    }
+  }
+</style>

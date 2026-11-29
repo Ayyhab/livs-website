@@ -42,6 +42,7 @@
      keeps it between the min and max. */
   --text-h1: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); /* 40px on phones -> 56px desktop */
   --text-h2: clamp(1.625rem, 1.45rem + 0.75vw, 2rem); /* 26px -> 32px */
+  --text-h2-small: 1.75rem; /* 28px: News year titles, director name */
   --text-h3: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem); /* 18px -> 20px */
   --text-pub-title: 1.0625rem; /* 17px */
   --text-body: 1.0625rem; /* 17px */

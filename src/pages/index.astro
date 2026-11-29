@@ -1,11 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import NewsRow from '../components/NewsRow.astro';
+import Photo from '../components/Photo.astro';
 import { Content, frontmatter as home } from '../content/home.md';
 import { areas } from '../config/areas';
 import { withBase } from '../utils/url';
 
+const director = await getEntry('team', 'mohamed-shehata');
 const homeAreas = areas.filter((area) => area.showOnHome);
 const news = (await getCollection('news'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -25,8 +27,13 @@ const links: { label: string; url?: string }[] = home.links;
       </p>
     </div>
     <div class="side">
-      <!-- Swap for the director's photo (with alt text) when content arrives. -->
-      <div class="photo">[Photo]</div>
+      <Photo
+        src={director?.data.photo}
+        alt={director?.data.name ?? 'Lab director'}
+        ratio="5 / 6"
+        sizes="18.75rem"
+        eager
+      />
       <ul class="panel list-reset">
         {links.map(({ label, url }) => (
           <li>{url ? <a href={url}>{label}</a> : label}</li>
@@ -80,15 +87,6 @@ const links: { label: string; url?: string }[] = home.links;
     display: grid;
     gap: var(--space-5);
     padding-top: var(--main-pad-top);
-  }
-
-  .photo {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 5 / 6;
-    border-radius: var(--radius-media);
-    background: var(--color-photo);
-    font-size: var(--text-small);
   }
 
   .panel {

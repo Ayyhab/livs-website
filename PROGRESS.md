@@ -9,32 +9,21 @@ The project brief (phases, working rules and content) is `livs-website-mega-prom
 - Phase 1 (plan) and Phase 2 (best practices) approved.
 - Phase 3: Astro 7 scaffold, pinned dependencies, content schemas, research area list, lint, format, type check, link check, GitHub Pages workflow and README.
 - Impeccable installed (local scope), hooks off in `.impeccable/config.json`, `PRODUCT.md` written. Use only `audit`, `critique` and `polish`; no live mode or Apply; no other design skills.
-- Tokens and base styles, alumni schema, shared layout, Home page.
+- Full draft of all five pages with real content from `content-inbox/` (branch `site-draft`). What is still missing is in `TODO-CONTENT.md`.
+
+## Way of working (changed 2026-11-29)
+
+Speed over learning: Claude writes everything. No [I WRITE] tasks, and no stopping after each page. Work goes on a branch, then a PR, CI, and Ahab merges.
 
 ## Next
 
-1. Merge the layout PR (#4), then the Home PR.
-2. Run `/impeccable critique` on Home.
-3. Phase 4, one page at a time: Team, Projects (add the `#aerial` style anchors Home links to), Publications, News, 404.
-4. Phase 5 (real content), then Phase 6 (polish and launch).
-
-Work goes on a branch per task, then a PR, CI, and Ahab merges.
-
-Ahab planned to write the member card, carousel HTML and CSS, and News grouping by year. Tokens, the alumni schema and the header and footer were written for them on request. Ask before writing the others.
+1. Merge the draft PR.
+2. Fill in `TODO-CONTENT.md` as replies arrive.
+3. 404 page, old URL redirects, `CONTRIBUTING.md`, Lighthouse CI, structured data, `/impeccable critique` and `polish`, launch.
 
 ## Schedule
 
-6 hours per week.
-
-| Week of | Milestone                                                  |
-| ------- | ---------------------------------------------------------- |
-| Nov 30  | Finish setup, tokens, alumni schema                        |
-| Dec 7   | Header, footer, Home                                       |
-| Dec 14  | Team, member card, Projects carousel                       |
-| Dec 21  | Publications, News                                         |
-| Dec 28  | Real content and checklist review, draft ready about Jan 2 |
-
-After the draft: 404 page, old URL redirects, Lighthouse CI, structured data, launch polish.
+6 hours per week. The full draft was built on Nov 29, ahead of the original plan (draft by about Jan 2). The remaining weeks go to real content, Dr. Shehata's review, and launch polish.
 
 ## Key decisions
 

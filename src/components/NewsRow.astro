@@ -3,14 +3,16 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   item: CollectionEntry<'news'>['data'];
+  showYear?: boolean; // off inside a year section on News
 }
 
-const { date, text, link } = Astro.props.item;
+const { item, showYear = true } = Astro.props;
+const { date, text, link } = item;
 // UTC, so a date written as 2026-01-01 never shows as the day before.
 const shown = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: '2-digit',
-  year: 'numeric',
+  year: showYear ? 'numeric' : undefined,
   timeZone: 'UTC',
 }).format(date);
 ---

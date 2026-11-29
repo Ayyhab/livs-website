@@ -5,7 +5,8 @@ opportunities: '[We are looking for motivated PhD, MSc and undergraduate student
 # Add "url" to turn a placeholder into a link.
 links:
   - label: '[email]@ubc.ca'
-  - label: '[Google Scholar]'
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=i9PpMVkAAAAJ&hl=en
   - label: '[LinkedIn]'
   - label: '[CV (PDF)]'
 ---

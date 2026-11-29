@@ -1,0 +1,49 @@
+---
+// A photo or figure with 16px corners, or a grey placeholder until the image arrives.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src?: ImageMetadata;
+  alt: string;
+  ratio: string; // CSS aspect-ratio, e.g. "4 / 5"
+  sizes: string;
+  label?: string; // placeholder text
+  eager?: boolean;
+}
+
+const { src, alt, ratio, sizes, label = '[Photo]', eager = false } = Astro.props;
+---
+
+{src ? (
+  <Image
+    class="photo"
+    src={src}
+    alt={alt}
+    widths={[300, 480, 720]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    style={`aspect-ratio: ${ratio}`}
+  />
+) : (
+  <div class="photo placeholder" style={`aspect-ratio: ${ratio}`}>
+    {label}
+  </div>
+)}
+
+<style>
+  .photo {
+    width: 100%;
+    border-radius: var(--radius-media);
+    background: var(--color-photo);
+    object-fit: cover;
+    object-position: 50% 20%; /* keep faces in frame when cropping portraits */
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--color-body); /* muted grey is only 4.0:1 on the photo grey */
+    font-size: var(--text-small);
+  }
+</style>

@@ -1,0 +1,47 @@
+# Content still needed
+
+Everything shown in `[brackets]` or as a grey box on the site. Tick items off as they arrive.
+
+## Needs Dr. Shehata
+
+- [ ] Approve the Home intro text (`src/content/home.md`); it is marked as a draft on the page
+- [ ] Title: the site says "Professor"; his slide says "Associate Professor"
+- [ ] UBC email, LinkedIn and CV (PDF) for Home and Team
+- [ ] Approve the "Core Vision Methods" area (shown on Projects, hidden on Home)
+- [ ] Exact blue, UBC branding, hosting
+- [ ] Opportunities text on Home (currently the Figma draft in brackets)
+- [ ] Footer department line (from Figma, not confirmed)
+- [ ] Funding sources and partners
+
+## Team
+
+- [ ] Bios, photos, research focus and links: Dr. Islam Osman, Ahmed Radwan, Dina Elkholy, Mahmoud Salem
+- [ ] Ahab: photo and LinkedIn
+- [ ] Ahmed Elgazwy: role unknown, not added (ask Ahab)
+- [ ] Two unmatched addresses on Dr. Shehata's list: confirm who they are (not added)
+- [ ] Alumni: none provided
+- [ ] Roles on cards are shortened from members' replies (e.g. Omar's teaching assistant role and Mahmoud's BC Cancer role are only in their bios); confirm
+
+## Projects
+
+- [ ] Figures for all 20 projects (poster images may be usable once rights are checked)
+- [ ] Status for the 11 deck projects without one (StableFlow, CORONA-Net, Early Detection of Cancer, AI QC for CT/MRI, Hand Hygiene, Visionary Farming, FireDet-Net, Traffic Monitoring, Retail Tracking, Supernova Remnants, Credit Risk); also the BC Cancer and PEDG projects
+- [ ] DST and ASEA show "Under review" without a venue; confirm with Ahmad before naming TMLR or AAAI 2027
+- [ ] DAS-MI links ("will add once public")
+- [ ] Card summaries for the six new projects are one sentence taken from the member's own text; confirm or send 1–2 line summaries
+- [ ] Omar's papers are grouped under "Robust Visual Object Tracking" and "Federated Domain Generalization"; confirm grouping
+- [ ] Leads come from the project table; poster team lists are not shown
+
+## Publications
+
+- [ ] Full lab list (BibTeX or Google Scholar export); only Omar's 15 entries are in
+- [ ] Mahmoud and Ahmad: BibTeX
+- [ ] FedDG-MoE-NF and MetaMoA show 2027 (Springer citation year; online August 2026); confirm
+- [ ] Omar's thesis links to the UBC defence listing; replace with the repository link when available
+- [ ] Months and conference locations are not in the BibTeX, so entries show the year only
+- [ ] Omar's earlier software projects were left out, as asked
+
+## News
+
+- [ ] All news items: every entry in `src/content/news/placeholder-*.md` is a placeholder; delete those files once real news arrives
+- [ ] Archived news from the old site (through November 2022)
