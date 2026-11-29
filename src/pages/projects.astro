@@ -1,12 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { ChevronLeft, ChevronRight } from '@lucide/astro';
 import Base from '../layouts/Base.astro';
+import Carousel from '../components/Carousel.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { areas } from '../config/areas';
-
-// More projects than this turns an area's row into a carousel.
-const CAROUSEL_AFTER = 3;
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -24,7 +21,7 @@ const sections = areas
     <h1>Projects</h1>
     <p>
       Current and past research at LIVS, grouped by research area. Use the arrows or
-      scroll sideways to see more.
+      scroll sideways to see more, and select a project to read its full description.
     </p>
     <nav aria-label="Research areas">
       <ul class="area-links list-reset">
@@ -37,82 +34,20 @@ const sections = areas
     </nav>
   </div>
 
-  {sections.map((area) => {
-    const carousel = area.projects.length > CAROUSEL_AFTER;
-    const count = `${area.projects.length} project${area.projects.length === 1 ? '' : 's'}`;
-    return (
-      <section id={area.id} aria-labelledby={`${area.id}-title`} data-carousel={carousel}>
-        <div class="heading-row">
-          <h2 id={`${area.id}-title`}>{area.title}</h2>
-          <span class="count">{count}</span>
-          {carousel && (
-            // Hidden until the script runs; without it the row still scrolls.
-            <div class="controls" hidden>
-              <button
-                type="button"
-                data-step="-1"
-                aria-label={`Previous ${area.title} projects`}
-              >
-                <ChevronLeft size={20} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                data-step="1"
-                aria-label={`Next ${area.title} projects`}
-              >
-                <ChevronRight size={20} aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
-        <ul
-          class:list={['list-reset', carousel ? 'track' : 'row']}
-          tabindex={carousel ? 0 : undefined}
-          aria-label={carousel ? `${area.title} projects` : undefined}
-        >
-          {area.projects.map((project) => (
-            <ProjectCard project={project} names={names} />
-          ))}
-        </ul>
-      </section>
-    );
-  })}
+  {sections.map((area) => (
+    <Carousel
+      id={area.id}
+      title={area.title}
+      count={`${area.projects.length} project${area.projects.length === 1 ? '' : 's'}`}
+      label={`${area.title} projects`}
+      card="20.25rem"
+    >
+      {area.projects.map((project) => (
+        <ProjectCard project={project} names={names} />
+      ))}
+    </Carousel>
+  ))}
 </Base>
-
-<script>
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-  for (const section of document.querySelectorAll<HTMLElement>(
-    '[data-carousel="true"]',
-  )) {
-    const track = section.querySelector<HTMLElement>('.track')!;
-    const controls = section.querySelector<HTMLElement>('.controls')!;
-    const [prev, next] = controls.querySelectorAll('button');
-    controls.hidden = false;
-
-    // aria-disabled instead of disabled, so keyboard focus stays on the button at the end.
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth - 1;
-      prev.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
-      next.setAttribute('aria-disabled', String(track.scrollLeft >= max));
-    };
-
-    for (const button of [prev, next]) {
-      button.addEventListener('click', () => {
-        if (button.getAttribute('aria-disabled') === 'true') return;
-        const card = track.querySelector('li')!;
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        track.scrollBy({
-          left: Number(button.dataset.step) * (card.offsetWidth + gap),
-          behavior: reduceMotion.matches ? 'auto' : 'smooth',
-        });
-      });
-    }
-    track.addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    update();
-  }
-</script>
 
 <style>
   .intro {
@@ -128,97 +63,7 @@ const sections = areas
     line-height: 2.5;
   }
 
-  section {
+  .intro ~ :global(section) {
     margin-top: var(--section-gap);
-    scroll-margin-top: var(--space-6);
-  }
-
-  .heading-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    margin-bottom: var(--space-6);
-  }
-
-  .count {
-    color: var(--color-muted);
-    font-size: var(--text-secondary);
-  }
-
-  .controls {
-    display: flex;
-    gap: var(--space-3);
-    margin-inline-start: auto;
-  }
-
-  .controls[hidden] {
-    display: none;
-  }
-
-  .controls button {
-    display: grid;
-    place-items: center;
-    width: var(--control-size);
-    height: var(--control-size);
-    padding: 0;
-    border: 1px solid var(--color-control-border);
-    border-radius: var(--radius-round);
-    background: var(--color-bg);
-    color: var(--color-ink);
-    cursor: pointer;
-  }
-
-  .controls button[aria-disabled='true'] {
-    opacity: 0.4;
-    cursor: default;
-  }
-
-  .row,
-  .track {
-    --card: 20.625rem;
-    display: flex;
-    gap: var(--space-7);
-  }
-
-  /* A row holds at most three cards: they shrink to fit on wide screens and wrap on narrow ones. */
-  @media (max-width: 56rem) {
-    .row {
-      flex-wrap: wrap;
-    }
-  }
-
-  .row > :global(li) {
-    flex: 0 1 var(--card);
-    min-width: min(15rem, 100%);
-  }
-
-  /* The track runs to the right edge of the window so the next card peeks in. */
-  .track {
-    --bleed: calc(50vw - 50%);
-    margin-inline-end: calc(-1 * var(--bleed));
-    padding-inline-end: var(--bleed);
-    padding-bottom: var(--space-4); /* room for the focus ring and scrollbar */
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-  }
-
-  .track > :global(li) {
-    flex: 0 0 min(var(--card), 78vw);
-    scroll-snap-align: start;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .track {
-      scroll-behavior: smooth;
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .row,
-    .track {
-      gap: var(--space-5);
-    }
   }
 </style>

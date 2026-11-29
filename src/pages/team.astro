@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Carousel from '../components/Carousel.astro';
 import MemberCard from '../components/MemberCard.astro';
 import Photo from '../components/Photo.astro';
 
@@ -40,14 +41,16 @@ const Bio = director ? (await render(director)).Content : undefined;
     </section>
   )}
 
-  <section aria-labelledby="members">
-    <h2 id="members">Researchers and students</h2>
-    <ul class="members list-reset">
-      {members.map((member) => (
-        <MemberCard member={member} />
-      ))}
-    </ul>
-  </section>
+  <Carousel
+    id="members"
+    title="Researchers and students"
+    label="researchers and students"
+    card="14.5rem"
+  >
+    {members.map((member) => (
+      <MemberCard member={member} />
+    ))}
+  </Carousel>
 
   <section aria-labelledby="alumni">
     <h2 id="alumni">Alumni</h2>
@@ -70,7 +73,8 @@ const Bio = director ? (await render(director)).Content : undefined;
     margin-bottom: var(--space-8);
   }
 
-  section + section {
+  /* "~" not "+": the carousel's script tag sits between the sections. */
+  .director ~ :global(section) {
     margin-top: var(--section-gap);
   }
 
@@ -102,13 +106,6 @@ const Bio = director ? (await render(director)).Content : undefined;
     font-size: 1rem;
   }
 
-  .members {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-9) var(--space-8);
-    margin-top: var(--space-7);
-  }
-
   .alumni {
     margin-top: var(--space-4);
   }
@@ -118,15 +115,8 @@ const Bio = director ? (await render(director)).Content : undefined;
     border-top: var(--border-hairline);
   }
 
-  @media (max-width: 56rem) {
-    .members {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 40rem) {
-    .director,
-    .members {
+    .director {
       grid-template-columns: minmax(0, 1fr);
     }
 

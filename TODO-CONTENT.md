@@ -31,6 +31,7 @@ Everything shown in `[brackets]` or as a grey box on the site. Tick items off as
 - [ ] Card summaries for the six new projects are one sentence taken from the member's own text; confirm or send 1–2 line summaries
 - [ ] Omar's papers are grouped under "Robust Visual Object Tracking" and "Federated Domain Generalization"; confirm grouping
 - [ ] Leads come from the project table; poster team lists are not shown
+- [ ] Full descriptions (shown when a card is opened) for the 14 poster projects are the posters' wording, some of it promotional ("harnesses cutting-edge technologies", "revolutionize"); consider plainer text from the leads
 
 ## Publications
 

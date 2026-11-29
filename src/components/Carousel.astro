@@ -1,0 +1,156 @@
+---
+// A titled row of cards that scrolls sideways (scroll-snap, the next card peeking in).
+// The arrow buttons only appear when the cards don't fit, so on a wide screen a short
+// row is a plain row, and on a phone it becomes a carousel. Without JavaScript it still
+// scrolls by touch, trackpad or shift + mouse wheel.
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+
+interface Props {
+  id: string;
+  title: string;
+  count?: string; // e.g. "4 projects", shown after the title
+  label: string; // names the row for screen readers, e.g. "Aerial Surveillance projects"
+  card: string; // card width, a CSS length
+}
+
+const { id, title, count, label, card } = Astro.props;
+---
+
+<section
+  id={id}
+  class="carousel"
+  aria-labelledby={`${id}-title`}
+  style={`--card: ${card}`}
+>
+  <div class="heading-row">
+    <h2 id={`${id}-title`}>{title}</h2>
+    {count && <span class="count">{count}</span>}
+    <div class="controls" hidden>
+      <button type="button" data-step="-1" aria-label={`Previous ${label}`}>
+        <ChevronLeft size={20} aria-hidden="true" />
+      </button>
+      <button type="button" data-step="1" aria-label={`Next ${label}`}>
+        <ChevronRight size={20} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <ul class="track list-reset" tabindex="0" aria-label={label}>
+    <slot />
+  </ul>
+</section>
+
+<script>
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const section of document.querySelectorAll<HTMLElement>('.carousel')) {
+    const track = section.querySelector<HTMLElement>('.track')!;
+    const controls = section.querySelector<HTMLElement>('.controls')!;
+    const [prev, next] = controls.querySelectorAll('button');
+
+    // aria-disabled instead of disabled, so keyboard focus stays on the button at the end.
+    const update = () => {
+      const overflowing = track.scrollWidth > track.clientWidth + 1;
+      controls.hidden = !overflowing;
+      // A row with nothing to scroll shouldn't be a stop when tabbing.
+      if (overflowing) track.setAttribute('tabindex', '0');
+      else track.removeAttribute('tabindex');
+      const max = track.scrollWidth - track.clientWidth - 1;
+      prev.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= max));
+    };
+
+    for (const button of [prev, next]) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        const card = track.querySelector('li')!;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        track.scrollBy({
+          left: Number(button.dataset.step) * (card.offsetWidth + gap),
+          behavior: reduceMotion.matches ? 'auto' : 'smooth',
+        });
+      });
+    }
+    track.addEventListener('scroll', update, { passive: true });
+    // Cards change size when one expands or an image loads, so watch the track too.
+    new ResizeObserver(update).observe(track);
+    update();
+  }
+</script>
+
+<style>
+  .carousel {
+    scroll-margin-top: var(--space-6);
+  }
+
+  .heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .count {
+    color: var(--color-muted);
+    font-size: var(--text-secondary);
+  }
+
+  .controls {
+    display: flex;
+    gap: var(--space-3);
+    margin-inline-start: auto;
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  .controls button {
+    display: grid;
+    place-items: center;
+    width: var(--control-size);
+    height: var(--control-size);
+    padding: 0;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-round);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .controls button[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* The track runs to the right edge of the window so the next card peeks in. */
+  .track {
+    --bleed: calc(50vw - 50%);
+    display: flex;
+    align-items: start;
+    gap: var(--space-7);
+    margin-inline-end: calc(-1 * var(--bleed));
+    padding-inline-end: var(--bleed);
+    padding-bottom: var(--space-4); /* room for the focus ring and scrollbar */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .track > :global(li) {
+    flex: 0 0 min(var(--card), 78vw);
+    scroll-snap-align: start;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .track {
+      gap: var(--space-5);
+    }
+  }
+</style>
