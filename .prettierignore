@@ -1,0 +1,6 @@
+dist/
+.astro/
+content-inbox/
+package-lock.json
+DESIGN.md
+*mega-prompt*

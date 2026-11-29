@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+*.log
+
+# Private: raw files, the project brief and anything with personal emails
+content-inbox/
+*mega-prompt*
+*.eml
+*.mbox
+*.msg
