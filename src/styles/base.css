@@ -1,0 +1,155 @@
+/* ==========================================================================
+   base.css: reset + base typography (Design v4)
+   Load order: tokens.css first, then this file. Everything here uses tokens.
+   ========================================================================== */
+
+/* ---------- Reset ---------------------------------------------------------
+   Browsers add their own margins and sizing rules. We zero them so spacing
+   comes only from our tokens. border-box makes width include padding, which
+   is far easier to reason about. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* stop iOS inflating text in landscape */
+  scroll-padding-top: var(
+    --header-height
+  ); /* in-page links (e.g. #aerial) land below the sticky header */
+}
+
+/* Smooth scrolling only for people who haven't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Media never overflows its container, and sits on its own line. */
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form controls inherit our fonts instead of the browser's defaults. */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Long words and URLs (e.g. in publication entries) wrap instead of overflowing. */
+p,
+li,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* ---------- Headings -------------------------------------------------------
+   h1/h2/h3 = Geist SemiBold in ink. text-wrap: balance stops a single
+   word dangling on the last line of a heading. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-h3);
+}
+
+/* We don't use h4–h6 in the design; keep them readable if content adds one. */
+h4,
+h5,
+h6 {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+  line-height: var(--leading-snug);
+}
+
+/* ---------- Text ------------------------------------------------------------ */
+p {
+  text-wrap: pretty; /* fewer awkward line breaks in paragraphs */
+}
+
+strong,
+b {
+  font-weight: var(--weight-bold);
+}
+
+small {
+  font-size: var(--text-small);
+}
+
+/* ---------- Links ------------------------------------------------------------
+   Underlined text links are the design (no button-style links). The thin
+   underline with an offset looks cleaner than the browser default. */
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--link-underline-thickness);
+  text-underline-offset: var(--link-underline-offset);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ---------- Focus -------------------------------------------------------------
+   :focus-visible shows the ring for keyboard users but not on every mouse
+   click. Never remove focus outlines without a replacement. */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+hr {
+  border: 0;
+  border-top: var(--border-hairline);
+}

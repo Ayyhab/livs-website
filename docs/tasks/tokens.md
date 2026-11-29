@@ -11,6 +11,10 @@ Hints
 - Tracking of -3.5% is `-0.035em`.
 - `base.css` styles elements only (`body`, `h1` to `h3`, `a`, `:focus-visible`). Component styles come later.
 
+---
+
+Done: see `src/styles/tokens.css` and `src/styles/base.css`.
+
 Checklist
 
 - [ ] Every colour in `base.css` uses `var(...)`, with no hex values
