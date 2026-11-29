@@ -85,11 +85,12 @@
 
   /* ---------- Layout -------------------------------------------------------- */
   --content-max: 65rem; /* 1040px: leaves 200px gutters at 1440 */
+  --chrome-max: 75rem; /* 1200px: header and footer, 120px gutters at 1440 */
   --page-gutter: 2rem; /* 32px side padding on small screens */
   --main-pad-top: var(--space-12);
   --main-pad-bottom: var(--space-14);
   --section-gap: var(--space-12);
-  --header-height: 4.25rem; /* used for scroll-padding so anchors aren't hidden */
+  --header-height: 4rem; /* used for scroll-padding so anchors aren't hidden */
   --carousel-card-width: 20.625rem; /* 330px project card */
   --control-size: 2.75rem; /* 44px: minimum touch target */
 
