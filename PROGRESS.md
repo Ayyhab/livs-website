@@ -8,10 +8,11 @@ The project brief (phases, working rules and content) is `livs-website-mega-prom
 
 - Phase 1 (plan) and Phase 2 (best practices) approved.
 - Phase 3: Astro 7 scaffold, pinned dependencies, content schemas, research area list, lint, format, type check, link check, GitHub Pages workflow and README.
+- Impeccable installed (local scope), hooks off in `.impeccable/config.json`, `PRODUCT.md` written. Use only `audit`, `critique` and `polish`; no live mode or Apply; no other design skills.
 
 ## Next
 
-1. Install Impeccable: `/plugin marketplace add pbakaus/impeccable`, install it from `/plugin`, then `/impeccable init`. Review its hooks before enabling them. Use only `audit`, `critique` and `polish`; no live mode or Apply; no other design skills.
+1. Tokens and base typography (`docs/tasks/tokens.md`), then the alumni schema.
 2. Phase 4, in order, stopping after each page: tokens and base styles, shared layout, Home, Team, Projects, Publications, News, 404.
 3. Phase 5 (real content), then Phase 6 (polish and launch).
 

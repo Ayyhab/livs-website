@@ -1,3 +1,118 @@
-/* [I WRITE] in Phase 4: copy every token from DESIGN.md section 3 into :root. */
+/* ==========================================================================
+   tokens.css: LIVS@UBCO design tokens (Design v4)
+   Source of truth: DESIGN.md, section 3. Change values HERE, never in
+   components. Components should only ever use var(--something).
+   ========================================================================== */
+
 :root {
+  /* ---------- Colour ------------------------------------------------------
+     Named by ROLE (what it's for), not by look ("blue-500"). If Dr. Shehata
+     gives us a different blue, we change one line and the whole site follows. */
+  --color-ink: #111111; /* page/section/item titles, active nav, arrow icons */
+  --color-heading: #222222; /* logo text, names in body copy, publication titles */
+  --color-body: #333333; /* body text */
+  --color-muted: #6b7280; /* dates, roles, captions, counts, inactive nav */
+  --color-accent: #2e6a9e; /* links + the "@" in the logo ONLY (exact blue TBC) */
+  --color-accent-hover: #1c4a73; /* link hover */
+  --color-line: #eef0f2; /* 1px dividers, header/footer borders */
+  --color-control-border: #d7dbe0; /* carousel arrow button border */
+  --color-panel: #f4f5f7; /* links panel on Home */
+  --color-photo: #e9ebee; /* photo / figure placeholders */
+  --color-highlight: #a65f14; /* ONLY the "Opportunities" label (passes 4.5:1) */
+  --color-bg: #ffffff; /* page background */
+
+  /* ---------- Font families -----------------------------------------------
+     The names must match the Fontsource @font-face names. The fallbacks after
+     them are used while the web font loads, or if it fails. */
+  --font-heading:
+    'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+
+  /* ---------- Font weights ------------------------------------------------ */
+  --weight-light: 300; /* nav links */
+  --weight-regular: 400; /* body, active nav, logo */
+  --weight-semibold: 600; /* Geist headings */
+  --weight-bold: 700; /* publication titles, <strong> */
+
+  /* ---------- Font sizes --------------------------------------------------
+     rem = relative to the browser's base size (usually 16px), so text grows
+     if a user increases their default font size (an accessibility win).
+     clamp(MIN, PREFERRED, MAX) makes headings shrink smoothly on phones:
+     the middle value scales with the viewport width (vw), and the browser
+     keeps it between the min and max. */
+  --text-h1: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); /* 40px on phones -> 56px desktop */
+  --text-h2: clamp(1.625rem, 1.45rem + 0.75vw, 2rem); /* 26px -> 32px */
+  --text-h3: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem); /* 18px -> 20px */
+  --text-pub-title: 1.0625rem; /* 17px */
+  --text-body: 1.0625rem; /* 17px */
+  --text-secondary: 0.9375rem; /* 15px: roles, dates, captions */
+  --text-small: 0.875rem; /* 14px: footer, counts, labels */
+  --text-nav: 1.125rem; /* 18px */
+  --text-logo: 1.5625rem; /* 25px */
+
+  /* ---------- Line heights (unitless = relative to each element's size) --- */
+  --leading-tight: 1.12; /* big headings */
+  --leading-snug: 1.35; /* item titles */
+  --leading-ui: 1.5; /* secondary text, nav */
+  --leading-pub: 1.6; /* publication entries */
+  --leading-body: 1.75; /* paragraphs */
+
+  /* ---------- Letter spacing (em = relative to font size) ------------------
+     Negative tracking is what makes the Geist headings look tight and
+     confident (the "v4" look). Percentages from Figma are converted to em. */
+  --tracking-h1: -0.035em;
+  --tracking-h2: -0.025em;
+  --tracking-h3: -0.01em;
+  --tracking-logo: 0.02em;
+
+  /* ---------- Spacing scale ------------------------------------------------
+     One shared scale keeps gaps consistent. Use these for margin, padding
+     and gap; don't invent new numbers in components. */
+  --space-1: 0.25rem; /*  4px */
+  --space-2: 0.5rem; /*  8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-7: 2rem; /* 32px: header gaps, carousel card gap */
+  --space-8: 2.5rem; /* 40px */
+  --space-9: 3rem; /* 48px */
+  --space-10: 3.5rem; /* 56px */
+  --space-11: 4rem; /* 64px */
+  --space-12: 4.5rem; /* 72px: main top padding, section gaps */
+  --space-13: 5rem; /* 80px */
+  --space-14: 6rem; /* 96px: main bottom padding */
+
+  /* ---------- Layout -------------------------------------------------------- */
+  --content-max: 65rem; /* 1040px: leaves 200px gutters at 1440 */
+  --page-gutter: 2rem; /* 32px side padding on small screens */
+  --main-pad-top: var(--space-12);
+  --main-pad-bottom: var(--space-14);
+  --section-gap: var(--space-12);
+  --header-height: 4.25rem; /* used for scroll-padding so anchors aren't hidden */
+  --carousel-card-width: 20.625rem; /* 330px project card */
+  --control-size: 2.75rem; /* 44px: minimum touch target */
+
+  /* ---------- Shape --------------------------------------------------------- */
+  --radius-media: 16px; /* photos, figures, project images, links panel */
+  --radius-round: 999px; /* circles (carousel arrows) */
+  --border-hairline: 1px solid var(--color-line);
+
+  /* ---------- Links & focus ------------------------------------------------- */
+  --link-underline-thickness: 1px;
+  --link-underline-offset: 3px;
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 2px;
+
+  /* ---------- Motion -------------------------------------------------------
+     Kept tiny on purpose: only link hover colour fades. */
+  --duration-fast: 150ms;
+  --ease-standard: ease;
+}
+
+/* People who set "reduce motion" in their OS get no transitions at all. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+  }
 }
