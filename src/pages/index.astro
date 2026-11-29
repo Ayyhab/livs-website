@@ -1,9 +1,161 @@
 ---
-// Placeholder until the Home page is built.
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import NewsRow from '../components/NewsRow.astro';
+import { Content, frontmatter as home } from '../content/home.md';
+import { areas } from '../config/areas';
+import { withBase } from '../utils/url';
+
+const homeAreas = areas.filter((area) => area.showOnHome);
+const news = (await getCollection('news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+const links: { label: string; url?: string }[] = home.links;
 ---
 
 <Base>
-  <h1>LIVS@UBCO</h1>
-  <p>Laboratory for Interdisciplinary Vision Systems. Site in progress.</p>
+  <div class="intro">
+    <!-- Text comes first in the page so phones and screen readers start at the title. -->
+    <div class="text">
+      <h1>{home.title}</h1>
+      <Content />
+      <p class="note">{home.note}</p>
+      <p>
+        <strong>Opportunities</strong>: {home.opportunities}
+      </p>
+    </div>
+    <div class="side">
+      <!-- Swap for the director's photo (with alt text) when content arrives. -->
+      <div class="photo">[Photo]</div>
+      <ul class="panel list-reset">
+        {links.map(({ label, url }) => (
+          <li>{url ? <a href={url}>{label}</a> : label}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <section aria-labelledby="areas">
+    <h2 id="areas">Research areas</h2>
+    <ul class="areas list-reset">
+      {homeAreas.map((area) => (
+        <li>
+          <h3>{area.title}</h3>
+          <p>{area.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="news">
+    <div class="heading-row">
+      <h2 id="news">Recent news</h2>
+      <a href={withBase('news/')}>All news</a>
+    </div>
+    <ul class="list-reset">
+      {news.map((entry) => (
+        <NewsRow item={entry.data} />
+      ))}
+    </ul>
+  </section>
 </Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 18.75rem 1fr;
+    grid-template-areas: 'side text';
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .text {
+    grid-area: text;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .side {
+    grid-area: side;
+    display: grid;
+    gap: var(--space-5);
+    padding-top: var(--main-pad-top);
+  }
+
+  .photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 6;
+    border-radius: var(--radius-media);
+    background: var(--color-photo);
+    font-size: var(--text-small);
+  }
+
+  .panel {
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-media);
+    background: var(--color-panel);
+    font-size: 1rem;
+    line-height: 2;
+  }
+
+  .note {
+    color: var(--color-muted);
+    font-size: var(--text-secondary);
+    line-height: var(--leading-ui);
+  }
+
+  strong {
+    color: var(--color-highlight);
+  }
+
+  section {
+    margin-top: var(--section-gap);
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-7);
+  }
+
+  .areas p {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: var(--leading-body);
+  }
+
+  .heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 56rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'text' 'side';
+    }
+
+    .side {
+      max-width: 18.75rem;
+      padding-top: 0;
+    }
+
+    .areas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .areas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

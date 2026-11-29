@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-11-28. A new session should read this, then `DESIGN.md`.
+Last updated 2026-11-29. A new session should read this, then `DESIGN.md`.
 
 The project brief (phases, working rules and content) is `livs-website-mega-prompt.md` in the project root. It is git-ignored because it contains personal emails.
 
@@ -9,14 +9,18 @@ The project brief (phases, working rules and content) is `livs-website-mega-prom
 - Phase 1 (plan) and Phase 2 (best practices) approved.
 - Phase 3: Astro 7 scaffold, pinned dependencies, content schemas, research area list, lint, format, type check, link check, GitHub Pages workflow and README.
 - Impeccable installed (local scope), hooks off in `.impeccable/config.json`, `PRODUCT.md` written. Use only `audit`, `critique` and `polish`; no live mode or Apply; no other design skills.
+- Tokens and base styles, alumni schema, shared layout, Home page.
 
 ## Next
 
-1. Tokens and base typography (`docs/tasks/tokens.md`), then the alumni schema.
-2. Phase 4, in order, stopping after each page: tokens and base styles, shared layout, Home, Team, Projects, Publications, News, 404.
-3. Phase 5 (real content), then Phase 6 (polish and launch).
+1. Merge the layout PR (#4), then the Home PR.
+2. Run `/impeccable critique` on Home.
+3. Phase 4, one page at a time: Team, Projects (add the `#aerial` style anchors Home links to), Publications, News, 404.
+4. Phase 5 (real content), then Phase 6 (polish and launch).
 
-Ahab writes: `tokens.css` and base typography, header and footer layout, member card, carousel HTML and CSS, News grouping by year, and the alumni schema (`docs/tasks/alumni-schema.md`). Give a brief, hints and a checklist, then review.
+Work goes on a branch per task, then a PR, CI, and Ahab merges.
+
+Ahab planned to write the member card, carousel HTML and CSS, and News grouping by year. Tokens, the alumni schema and the header and footer were written for them on request. Ask before writing the others.
 
 ## Schedule
 

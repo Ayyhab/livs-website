@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  item: CollectionEntry<'news'>['data'];
+}
+
+const { date, text, link } = Astro.props.item;
+// UTC, so a date written as 2026-01-01 never shows as the day before.
+const shown = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: '2-digit',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(date);
+---
+
+<li>
+  <time datetime={date.toISOString().slice(0, 10)}>{shown}</time>
+  <p>{link ? <a href={link}>{text}</a> : text}</p>
+</li>
+
+<style>
+  li {
+    display: grid;
+    grid-template-columns: 8.75rem 1fr;
+    gap: var(--space-1) var(--space-7);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-top: var(--border-hairline);
+  }
+
+  time {
+    color: var(--color-muted);
+    font-size: var(--text-secondary);
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
