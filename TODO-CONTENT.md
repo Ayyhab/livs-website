@@ -17,7 +17,7 @@ Everything shown in `[brackets]` or as a grey box on the site. Tick items off as
 
 - [ ] Bios, photos, research focus and links: Dr. Islam Osman, Ahmed Radwan, Dina Elkholy, Mahmoud Salem
 - [ ] Ahab: photo and LinkedIn
-- [ ] Ahmed Elgazwy: role unknown, not added (ask Ahab)
+- [ ] Ahmed Elgazwy (added Dec 1): status and figure for his pedestrian-intent project; BibTeX for his T-ITS and ITSC papers. His FedDG and tracking projects were merged into the existing "Federated Domain Generalization" and "Robust Visual Object Tracking" cards instead of new cards; confirm with him
 - [ ] Two unmatched addresses on Dr. Shehata's list: confirm who they are (not added)
 - [ ] Alumni: none provided
 - [ ] Roles on cards are shortened from members' replies (e.g. Omar's teaching assistant role and Mahmoud's BC Cancer role are only in their bios); confirm
