@@ -10,7 +10,7 @@ interface Props {
 const { project, names } = Astro.props;
 const { title, summary, team, otherLeads, status, statusNote, figure } = project.data;
 const { Content } = await render(project);
-const hasDescription = Boolean(project.body?.trim());
+const hasMore = Boolean(project.body?.trim() || figure);
 const leads = [...team.map((ref) => names.get(ref.id) ?? ref.id), ...otherLeads];
 const meta = [
   leads.length ? `Lead: ${leads.join(', ')}` : '',
@@ -18,12 +18,11 @@ const meta = [
 ].filter(Boolean);
 ---
 
-<li class="card" data-expandable={hasDescription}>
-  {figure && <Photo src={figure.src} alt={figure.alt} ratio="16 / 10" sizes="20.25rem" />}
+<li class="card" data-expandable={hasMore}>
   <h3>{title}</h3>
   <p class="summary">{summary}</p>
   <div class="footer">
-    {hasDescription && (
+    {hasMore && (
       // Native disclosure: works by keyboard and without JavaScript.
       <details>
         <summary>
@@ -31,6 +30,10 @@ const meta = [
           <span class="open">Show less</span>
         </summary>
         <div class="full">
+          {/* The figure sits in the full description so every card face is plain text. */}
+          {figure && (
+            <Photo src={figure.src} alt={figure.alt} ratio="16 / 10" sizes="20.25rem" />
+          )}
           <Content />
         </div>
       </details>
@@ -61,10 +64,6 @@ const meta = [
 
   .card[data-expandable='true'] {
     cursor: pointer;
-  }
-
-  h3 {
-    margin-top: var(--space-2);
   }
 
   /* Cards in a row are the same height; this keeps "Read more" and "Lead" lines level. */
