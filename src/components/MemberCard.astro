@@ -53,6 +53,8 @@ const shown = Object.entries(labels).flatMap(([key, label]) => {
 <script>
   // Bios are cut to two lines; "Read more" (or a click on the card) shows the rest.
   // Without JavaScript the full bio shows.
+  // Measure after the web fonts load, since they change where the lines break.
+  await document.fonts.ready;
   for (const card of document.querySelectorAll<HTMLElement>('.card:has(.bio)')) {
     const bio = card.querySelector<HTMLElement>('.bio')!;
     const button = card.querySelector<HTMLButtonElement>('.more')!;
