@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Carousel from '../components/Carousel.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { areas } from '../config/areas';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const names = new Map(
+  (await getCollection('team')).map(({ id, data }) => [id, data.name]),
+);
+const sections = areas
+  .map((area) => ({ ...area, projects: projects.filter((p) => p.data.area === area.id) }))
+  .filter((area) => area.projects.length > 0);
+---
+
+<Base title="Projects">
+  <div class="intro">
+    <h1>Projects</h1>
+    <p>Current and past research at LIVS, grouped by research area.</p>
+    <nav aria-label="Research areas">
+      <ul class="area-links list-reset quiet-links">
+        {sections.map((area) => (
+          <li>
+            <a href={`#${area.id}`}>{area.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  {sections.map((area) => (
+    <Carousel
+      id={area.id}
+      title={area.title}
+      count={`${area.projects.length} project${area.projects.length === 1 ? '' : 's'}`}
+      label={`${area.title} projects`}
+      perView={3}
+    >
+      {area.projects.map((project) => (
+        <ProjectCard project={project} names={names} />
+      ))}
+    </Carousel>
+  ))}
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .area-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+    font-size: 1rem;
+    line-height: 2.5;
+  }
+
+  .intro ~ :global(section) {
+    margin-top: var(--section-gap);
+  }
+</style>

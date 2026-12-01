@@ -1,25 +1,178 @@
 ---
-// Placeholder until the shared layout and Home page are built in Phase 4.
-import '@fontsource/lato/300.css';
-import '@fontsource/lato/400.css';
-import '@fontsource/lato/700.css';
-import '@fontsource/geist/600.css';
-import '../styles/tokens.css';
-import '../styles/base.css';
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import NewsRow from '../components/NewsRow.astro';
+import Photo from '../components/Photo.astro';
+import { Content, frontmatter as home } from '../content/home.md';
+import { areas } from '../config/areas';
+import { withBase } from '../utils/url';
+
+const director = await getEntry('team', 'mohamed-shehata');
+const homeAreas = areas.filter((area) => area.showOnHome);
+// Fail the build if an area shown on Home has no summary.
+for (const area of homeAreas as readonly { id: string; summary?: string }[]) {
+  if (!area.summary)
+    throw new Error(
+      `Area "${area.id}" is shown on Home but has no summary in src/config/areas.ts`,
+    );
+}
+const news = (await getCollection('news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+// Links without a url (not provided yet) are left out.
+const links = (home.links as { label: string; url?: string }[]).filter(
+  (link) => link.url,
+);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>LIVS@UBCO (draft)</title>
-  </head>
-  <body>
-    <main>
-      <h1>LIVS@UBCO</h1>
-      <p>Laboratory for Interdisciplinary Vision Systems. Site in progress.</p>
-    </main>
-  </body>
-</html>
+<Base>
+  <div class="intro">
+    <!-- Text comes first in the page so phones and screen readers start at the title. -->
+    <div class="text">
+      <h1>{home.title}</h1>
+      <Content />
+      <p>
+        <strong>Opportunities</strong>: {home.opportunities}
+      </p>
+      {home.note && <p class="note">{home.note}</p>}
+    </div>
+    <div class="side">
+      <Photo
+        src={director?.data.photo}
+        alt={director?.data.name ?? 'Lab director'}
+        ratio="5 / 6"
+        sizes="18.75rem"
+        eager
+      />
+      {links.length > 0 && (
+        <ul class="panel list-reset quiet-links">
+          {links.map(({ label, url }) => (
+            <li>
+              <a href={url}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+
+  <section aria-labelledby="areas">
+    <h2 id="areas">Research areas</h2>
+    <ul class="areas list-reset quiet-links">
+      {homeAreas.map((area) => (
+        <li>
+          <h3>
+            <a href={withBase(`projects/#${area.id}`)}>{area.title}</a>
+          </h3>
+          <p>{area.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* Hidden until there is real news. */}
+  {news.length > 0 && (
+    <section aria-labelledby="news">
+      <div class="heading-row quiet-links">
+        <h2 id="news">Recent news</h2>
+        <a href={withBase('news/')}>All news</a>
+      </div>
+      <ul class="list-reset">
+        {news.map((entry) => (
+          <NewsRow item={entry.data} />
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 18.75rem 1fr;
+    grid-template-areas: 'side text';
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .text {
+    grid-area: text;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .side {
+    grid-area: side;
+    display: grid;
+    gap: var(--space-5);
+    padding-top: var(--main-pad-top);
+  }
+
+  .panel {
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-media);
+    background: var(--color-panel);
+    font-size: 1rem;
+    line-height: 2;
+  }
+
+  .note {
+    color: var(--color-muted);
+    font-size: var(--text-secondary);
+    line-height: var(--leading-ui);
+  }
+
+  strong {
+    color: var(--color-ink);
+  }
+
+  section {
+    margin-top: var(--section-gap);
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-7);
+  }
+
+  .areas p {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: var(--leading-body);
+  }
+
+  .heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 56rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'text' 'side';
+    }
+
+    .side {
+      max-width: 18.75rem;
+      padding-top: 0;
+    }
+
+    .areas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .areas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

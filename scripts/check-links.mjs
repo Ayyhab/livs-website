@@ -13,7 +13,8 @@ const result = await new LinkChecker().check({
   path: join(base, 'index.html'),
   serverRoot: root,
   recurse: true,
-  linksToSkip: ['^https?://(?!localhost)'],
+  // linkinator serves dist/ on 127.0.0.1, so that host must not be skipped.
+  linksToSkip: ['^https?://(?!localhost|127\\.0\\.0\\.1)'],
 });
 await rm(root, { recursive: true, force: true });
 

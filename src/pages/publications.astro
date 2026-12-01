@@ -1,0 +1,201 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPublications } from '../lib/publications';
+
+const groups = await getPublications();
+const scholar = (await getEntry('team', 'mohamed-shehata'))?.data.links.scholar;
+---
+
+<Base title="Publications">
+  <h1>Publications</h1>
+  <p class="lead">
+    For the full list of publications, please visit Dr. Shehata's{' '}
+    {scholar ? <a href={scholar}>Google Scholar</a> : 'Google Scholar'} page. Lab members
+    are shown in bold.
+  </p>
+  <div class="search" hidden>
+    <label for="pub-search">Search</label>
+    <input id="pub-search" type="search" placeholder="Title, author or venue" />
+  </div>
+  <p class="no-results" role="status"></p>
+
+  {groups.map((group) => (
+    <section data-pub-section>
+      <h2>{group.title}</h2>
+      <ol class="list-reset">
+        {group.entries.map((pub) => (
+          <li
+            data-search={`${pub.title} ${pub.authors.map((a) => a.name).join(' ')} ${pub.venue} ${pub.year ?? ''}`.toLowerCase()}
+          >
+            <p class="pub-title">{pub.title}</p>
+            <p>
+              By{' '}
+              {pub.authors.map((author, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {author.member ? <strong>{author.name}</strong> : author.name}
+                </>
+              ))}
+            </p>
+            <p>
+              {[pub.venue, pub.year].filter(Boolean).join(', ')}.
+              {pub.url && (
+                <>
+                  {' '}
+                  [<a href={pub.url}>{pub.urlLabel}</a>]
+                </>
+              )}
+              {pub.code && (
+                <>
+                  [<a href={pub.code}>Code</a>]
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <button type="button" class="show-all" hidden>
+        Show all {group.title.toLowerCase()} ({group.entries.length})&nbsp;▾
+      </button>
+    </section>
+  ))}
+</Base>
+
+<script>
+  // Without this script every entry is shown and search is hidden.
+  const LIMIT = 10;
+  const input = document.querySelector<HTMLInputElement>('#pub-search')!;
+  const status = document.querySelector<HTMLElement>('.no-results')!;
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-pub-section]')].map(
+    (el) => ({
+      el,
+      items: [...el.querySelectorAll<HTMLLIElement>('li')],
+      button: el.querySelector<HTMLButtonElement>('.show-all')!,
+      expanded: false,
+    }),
+  );
+
+  function render() {
+    const query = input.value.trim().toLowerCase();
+    let total = 0;
+    for (const section of sections) {
+      const matches = section.items.filter((li) => li.dataset.search!.includes(query));
+      // A search shows every match; otherwise only the newest LIMIT until "Show all".
+      const shown = query || section.expanded ? matches : matches.slice(0, LIMIT);
+      for (const li of section.items) li.hidden = !shown.includes(li);
+      section.el.hidden = matches.length === 0;
+      section.button.hidden =
+        Boolean(query) || section.expanded || matches.length <= LIMIT;
+      total += matches.length;
+    }
+    status.textContent = total ? '' : `No publications match "${input.value.trim()}".`;
+  }
+
+  for (const section of sections) {
+    section.button.addEventListener('click', () => {
+      section.expanded = true;
+      render();
+      // Move focus to the first entry that just appeared.
+      const first = section.items[LIMIT];
+      first.tabIndex = -1;
+      first.focus();
+    });
+  }
+  input.addEventListener('input', render);
+  document.querySelector<HTMLElement>('.search')!.hidden = false;
+  render();
+</script>
+
+<style>
+  .search {
+    display: grid;
+    width: min(24rem, 100%);
+    margin-top: var(--space-6);
+    color: var(--color-muted);
+  }
+
+  /* Shown by the script; search needs JavaScript. */
+  .search[hidden] {
+    display: none;
+  }
+
+  label {
+    font-size: var(--text-small);
+  }
+
+  input {
+    padding: var(--space-1) 0 var(--space-2);
+    border: 0;
+    border-bottom: 1px solid var(--color-muted);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-body);
+  }
+
+  input::placeholder {
+    color: var(--color-muted);
+    font-weight: var(--weight-light);
+    opacity: 1;
+  }
+
+  .lead {
+    margin-top: var(--space-4);
+  }
+
+  .no-results:empty {
+    display: none;
+  }
+
+  .no-results {
+    margin-top: var(--space-8);
+  }
+
+  section {
+    margin-top: var(--space-9);
+  }
+
+  ol {
+    counter-reset: pub;
+    margin-top: var(--space-4);
+  }
+
+  li {
+    counter-increment: pub;
+    padding-bottom: var(--space-4);
+    font-size: 1rem;
+    line-height: 1.625;
+  }
+
+  .pub-title {
+    color: var(--color-heading);
+    font-size: var(--text-pub-title);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-pub);
+  }
+
+  .pub-title::before {
+    content: counter(pub) '. ';
+  }
+
+  .show-all {
+    margin-top: var(--space-2);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font-size: 1rem;
+    text-decoration: underline;
+    text-decoration-thickness: var(--link-underline-thickness);
+    text-underline-offset: var(--link-underline-offset);
+    cursor: pointer;
+  }
+
+  .show-all:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .show-all[hidden] {
+    display: none;
+  }
+</style>

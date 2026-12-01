@@ -1,0 +1,149 @@
+---
+import { Menu } from '@lucide/astro';
+import { withBase } from '../utils/url';
+
+const pages = [
+  { label: 'Home', path: '' },
+  { label: 'Team', path: 'team/' },
+  { label: 'Projects', path: 'projects/' },
+  { label: 'Publications', path: 'publications/' },
+  { label: 'News', path: 'news/' },
+];
+
+// Compare without trailing slashes, so "/team" and "/team/" both match.
+const trim = (path: string) => path.replace(/\/$/, '');
+const links = pages.map(({ label, path }) => {
+  const href = withBase(path);
+  return { label, href, current: trim(Astro.url.pathname) === trim(href) };
+});
+---
+
+<header>
+  <div class="bar container container-wide">
+    <a class="logo" href={withBase()}>
+      LIVS<span>@</span>UBCO
+    </a>
+    <nav aria-label="Main">
+      <!-- The same links twice: CSS shows one list, and hidden ones are not read aloud. -->
+      <ul class="wide list-reset">
+        {links.map(({ label, href, current }) => (
+          <li>
+            <a href={href} aria-current={current ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <details class="narrow">
+        <summary>
+          <Menu size={20} aria-hidden="true" /> Menu
+        </summary>
+        <ul class="list-reset">
+          {links.map(({ label, href, current }) => (
+            <li>
+              <a href={href} aria-current={current ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--color-bg);
+    border-bottom: var(--border-hairline);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(
+      var(--header-height) - 1px
+    ); /* the bottom border makes up the rest */
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .logo {
+    color: var(--color-heading);
+    font-size: var(--text-logo);
+    letter-spacing: var(--tracking-logo);
+  }
+
+  .logo span {
+    color: var(--color-accent);
+  }
+
+  nav a {
+    color: var(--color-muted);
+    font-size: var(--text-nav);
+    font-weight: var(--weight-light);
+  }
+
+  nav a:hover {
+    color: var(--color-ink);
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--color-ink);
+    font-weight: var(--weight-regular);
+  }
+
+  .wide {
+    display: flex;
+    gap: var(--space-7);
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--control-size);
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Dropdown hangs below the header, full width. */
+  .narrow ul {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    padding: var(--space-2) var(--page-gutter);
+    background: var(--color-bg);
+    border-bottom: var(--border-hairline);
+  }
+
+  .narrow a {
+    display: block;
+    padding-block: var(--space-2);
+  }
+
+  @media (max-width: 40rem) {
+    .wide {
+      display: none;
+    }
+
+    .narrow {
+      display: block;
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import { ChevronRight } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import NewsRow from '../components/NewsRow.astro';
+
+// The last few years get their own section; anything older goes in the archive.
+const YEARS_SHOWN = 4;
+
+const news = (await getCollection('news')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const yearOf = (date: Date) => date.getUTCFullYear();
+const oldest = new Date().getUTCFullYear() - YEARS_SHOWN + 1;
+
+const years = [...new Set(news.map(({ data }) => yearOf(data.date)))].filter(
+  (y) => y >= oldest,
+);
+const sections = years.map((year) => ({
+  title: String(year),
+  archive: false,
+  items: news.filter(({ data }) => yearOf(data.date) === year),
+}));
+const archived = news.filter(({ data }) => yearOf(data.date) < oldest);
+if (archived.length) {
+  sections.push({
+    title: `${oldest - 1} and earlier (archive)`,
+    archive: true,
+    items: archived,
+  });
+}
+---
+
+<Base title="News">
+  <h1>News</h1>
+  <p class="lead">Lab updates by year, newest first. Select a year to expand it.</p>
+
+  {sections.map((section, i) => (
+    <details open={i === 0}>
+      <summary>
+        <ChevronRight size={20} aria-hidden="true" />
+        <h2>{section.title}</h2>
+      </summary>
+      <ul class="list-reset">
+        {section.items.map((entry) => (
+          <NewsRow item={entry.data} showYear={section.archive} />
+        ))}
+      </ul>
+    </details>
+  ))}
+  {sections.length === 0 && <p>News will be posted here soon.</p>}
+</Base>
+
+<style>
+  .lead {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-7);
+  }
+
+  details {
+    border-top: var(--border-hairline);
+    padding-block: var(--space-1);
+  }
+
+  details[open] {
+    padding-bottom: var(--space-4);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] summary :global(svg) {
+    transform: rotate(90deg);
+  }
+
+  h2 {
+    font-size: var(--text-h2-small);
+  }
+
+  /* Rows inside a year sit tighter and without their own top line. */
+  details :global(li) {
+    border-top: 0;
+    padding-block: var(--space-2);
+  }
+</style>

@@ -29,7 +29,7 @@ Always:
 - White space and thin 1px lines separate content
 - Real underlined text links instead of buttons (exceptions: carousel arrows, form controls)
 - Every section gives real information (research, people, papers, projects, news)
-- Placeholders are written as `[like this]` until real content arrives
+- Missing content is hidden by the templates, never shown as `[brackets]` on the site; what is missing is listed in `TODO-CONTENT.md`
 
 ## 3. Tokens
 
@@ -46,7 +46,6 @@ Always:
 | `--color-control-border` | `#D7DBE0` | Carousel arrow button border |
 | `--color-panel` | `#F4F5F7` | The links panel on Home |
 | `--color-photo` | `#E9EBEE` | Photo and figure placeholders |
-| `--color-highlight` | `#A65F14` | ONLY the "Opportunities" label (darkened from #D9822B to pass 4.5:1 contrast) |
 | `--color-bg` | `#FFFFFF` | Page background |
 
 The exact accent blue is still to be confirmed with Dr. Shehata. Change it in one place only.
@@ -76,19 +75,19 @@ On phones, scale h1 to about 40px and h2 to about 26px.
 - Breakpoints to test: 375, 768, 1024, 1440
 
 ### Links and focus
-Links: accent colour, 1px underline, 3px offset, hover accent-hover. Every interactive element has a visible focus ring (2px, accent, 2px offset).
+Links: accent colour, 1px underline, 3px offset, hover accent-hover. Links inside running text keep the underline; link groups outside text (link lists, card links, footer) show it on hover only. Every interactive element has a visible focus ring (2px, accent, 2px offset).
 
 ## 4. Components
 
 - **Header (sticky):** white with a 1px bottom line, and it stays white when scrolling (no colour change). Logo on the left (links Home); nav on the right (Home, Team, Projects, Publications, News), 32px apart. On phones the nav collapses to a simple menu button with a plain dropdown list.
 - **Footer:** 1px top line, small muted text: copyright and department on the left, "Last updated [build date]" on the right.
-- **Links panel (Home):** grey, 16px radius, links stacked one per line under the director photo.
-- **Member card:** 4:5 photo (16px radius), Geist name, muted role, one-line research focus, small text links. No border, no shadow.
-- **Project card (carousel item):** 330px wide; 16:10 figure (16px radius), Geist title, 1–2 line description, muted "Lead: … · Status".
+- **Links panel (Home):** grey, 16px radius, links stacked one per line under the director photo. Only links that exist are listed.
+- **Member card:** 4:5 photo (16px radius), Geist name, muted role, bio cut to two lines with "Read more" (or a click on the card) for the rest, small text links. A missing photo is a plain grey box; a missing bio or links are left out. No border, no shadow.
+- **Project card (carousel item):** a third of the column on desktop; 16:10 figure (16px radius, only when one exists), Geist title, 1–2 line description, a small "Read more" link, muted "Lead: … · Status". Clicking the card (or "Read more") swaps the short description for the full one in place; "Show less" closes it. Cards in a row are the same height, with "Read more" and the Lead line at the bottom.
 - **Carousel (Projects):**
-  - Used only when a research area has **more than 3 projects**; otherwise cards sit in a plain row that wraps.
+  - Every Projects area uses it. The arrow buttons appear **only when the cards don't fit**, so a short row on a wide screen looks like a plain row, and on a phone it becomes a carousel.
   - Built on **native horizontal scrolling with CSS scroll-snap** (`overflow-x: auto; scroll-snap-type: x mandatory`), so touch swipe, trackpads and shift+scroll work with no library.
-  - The next card visibly **peeks** past the right edge so people can tell there's more.
+  - Rows show **whole cards only** (3 on desktop, 2 on tablet, 1 on phone), never a cut-off card. The arrows and the count ("4 projects") show there is more, and each arrow click moves to the next full row of cards.
   - Heading row: Geist section title, a muted count ("4 projects"), and **Previous / Next arrow buttons** on the right: real `<button>`s, 44×44px circles, 1px `--color-control-border`, ink chevron icon. Previous is dimmed at the start, Next at the end.
   - A small script (vanilla JS, a few lines) scrolls by one card per click. Without JS it's still a scrollable row.
   - Keyboard: the track is focusable (`tabindex="0"`) with an `aria-label` such as "Aerial Surveillance projects"; arrow keys scroll. Each card is a list item in a `<ul>`.
@@ -101,8 +100,8 @@ Links: accent colour, 1px underline, 3px offset, hover accent-hover. Every inter
 
 ## 5. Pages
 
-- **Home:** two columns: photo + links panel (left, ~300px); big Geist title, 3 intro paragraphs with inline links, and the orange "Opportunities" line (right). Then Research areas (4 text columns) and Recent news (3–5 rows with an "All news" link).
-- **Team:** Geist title; director block (photo left, bio right); "Researchers and students" grid (4 columns on desktop, 2 on tablet, 1 on phone); Alumni as a plain list.
+- **Home:** two columns: photo + links panel (left, ~300px); big Geist title, 3 intro paragraphs with inline links, and the "Opportunities" line with a bold ink label (right). Then Research areas (4 text columns, each title linking to its Projects section) and Recent news (3–5 rows with an "All news" link, shown only when there is news).
+- **Team:** Geist title; director block (photo left, bio right); "Researchers and students" grid (4 columns on desktop, 2 on tablet and phone); Alumni as a plain list, shown once there are alumni.
 - **Projects:** title, intro ("Use the arrows or scroll sideways to see more."), in-page links to each area, then one section per area using the carousel rules above.
 - **Publications:** title + search on one row; one line pointing to Google Scholar and noting lab members are in bold; sections by type (Journal, Conference, Theses, …) with "Show all" expanders; generated from BibTeX.
 - **News:** title, intro, collapsible year sections, the last one "2022 and earlier (archive)".
