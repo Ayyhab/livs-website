@@ -1,5 +1,5 @@
 ---
-// A titled row of whole cards that scrolls sideways one card at a time (scroll-snap).
+// A titled row of whole cards that scrolls sideways a row at a time (scroll-snap).
 // The arrow buttons only appear when the cards don't fit, so on a wide screen a short
 // row is a plain row, and on a phone it becomes a carousel. Without JavaScript it still
 // scrolls by touch, trackpad or shift + mouse wheel.
@@ -62,10 +62,13 @@ const { id, title, count, label, perView } = Astro.props;
     for (const button of [prev, next]) {
       button.addEventListener('click', () => {
         if (button.getAttribute('aria-disabled') === 'true') return;
+        // One click moves a full row of visible cards, so long areas take few clicks.
         const card = track.querySelector('li')!;
         const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const step = card.offsetWidth + gap;
+        const perRow = Math.max(1, Math.round((track.clientWidth + gap) / step));
         track.scrollBy({
-          left: Number(button.dataset.step) * (card.offsetWidth + gap),
+          left: Number(button.dataset.step) * perRow * step,
           behavior: reduceMotion.matches ? 'auto' : 'smooth',
         });
       });

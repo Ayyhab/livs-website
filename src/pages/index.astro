@@ -9,6 +9,13 @@ import { withBase } from '../utils/url';
 
 const director = await getEntry('team', 'mohamed-shehata');
 const homeAreas = areas.filter((area) => area.showOnHome);
+// Fail the build if an area shown on Home has no summary.
+for (const area of homeAreas as readonly { id: string; summary?: string }[]) {
+  if (!area.summary)
+    throw new Error(
+      `Area "${area.id}" is shown on Home but has no summary in src/config/areas.ts`,
+    );
+}
 const news = (await getCollection('news'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 5);

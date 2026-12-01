@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "check": "astro check",
-    "links": "node scripts/check-links.mjs"
+    "links": "node scripts/check-links.mjs",
+    "test": "node --test scripts/"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",

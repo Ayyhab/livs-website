@@ -19,8 +19,11 @@ Static site built with [Astro](https://docs.astro.build). No server, database or
 | `npm run lint`    | Lints the code                                     |
 | `npm run check`   | Type checks                                        |
 | `npm run links`   | Checks internal links (build first)                |
+| `npm test`        | Tests the publication helpers                      |
 
 ## Where things live
+
+To add a person, project, paper or news item, see `CONTRIBUTING.md`.
 
 - `src/content/` holds people, projects, news and publications (`.bib`).
 - `src/content.config.ts` defines the required fields.

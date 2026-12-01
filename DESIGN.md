@@ -87,7 +87,7 @@ Links: accent colour, 1px underline, 3px offset, hover accent-hover. Links insid
 - **Carousel (Projects):**
   - Every Projects area uses it. The arrow buttons appear **only when the cards don't fit**, so a short row on a wide screen looks like a plain row, and on a phone it becomes a carousel.
   - Built on **native horizontal scrolling with CSS scroll-snap** (`overflow-x: auto; scroll-snap-type: x mandatory`), so touch swipe, trackpads and shift+scroll work with no library.
-  - Rows show **whole cards only** (3 on desktop, 2 on tablet, 1 on phone), never a cut-off card. The arrows and the count ("4 projects") show there is more, and each arrow click moves exactly one card.
+  - Rows show **whole cards only** (3 on desktop, 2 on tablet, 1 on phone), never a cut-off card. The arrows and the count ("4 projects") show there is more, and each arrow click moves to the next full row of cards.
   - Heading row: Geist section title, a muted count ("4 projects"), and **Previous / Next arrow buttons** on the right: real `<button>`s, 44×44px circles, 1px `--color-control-border`, ink chevron icon. Previous is dimmed at the start, Next at the end.
   - A small script (vanilla JS, a few lines) scrolls by one card per click. Without JS it's still a scrollable row.
   - Keyboard: the track is focusable (`tabindex="0"`) with an `aria-label` such as "Aerial Surveillance projects"; arrow keys scroll. Each card is a list item in a `<ul>`.

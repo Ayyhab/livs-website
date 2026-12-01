@@ -2,6 +2,7 @@
 import { Cite } from '@citation-js/core';
 import '@citation-js/plugin-bibtex';
 import { getCollection } from 'astro:content';
+import { codeLinks, memberMatcher } from './bib';
 
 interface CslName {
   given?: string;
@@ -55,32 +56,10 @@ const files = import.meta.glob<string>('../content/publications/[^_]*.bib', {
   eager: true,
 });
 
-// Citation.js drops fields it doesn't know, so read "code" straight from the BibTeX.
-function codeLinks(bib: string) {
-  const links = new Map<string, string>();
-  for (const [, key, body] of bib.matchAll(/@\w+\s*\{\s*([^,\s]+)\s*,([\s\S]*?)\n\}/g)) {
-    const code = body.match(/\bcode\s*=\s*\{([^}]+)\}/i)?.[1];
-    if (code) links.set(key, code.trim());
-  }
-  return links;
-}
-
-const words = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/^dr\.\s*/, '')
-    .split(/\s+/);
-
 export async function getPublications(): Promise<PublicationGroup[]> {
-  // A lab member matches when first name and surname are the same as in their team file.
-  const members = (await getCollection('team')).map(({ data }) => {
-    const parts = words(data.name);
-    return { first: parts[0], last: parts.at(-1) };
-  });
-  const isMember = ({ given = '', family = '' }: CslName) => {
-    const first = words(given)[0];
-    return members.some((m) => m.first === first && m.last === family.toLowerCase());
-  };
+  const isMember = memberMatcher(
+    (await getCollection('team')).map(({ data }) => data.name),
+  );
 
   const seen = new Set<string>();
   const all: (Publication & { type: string })[] = [];
