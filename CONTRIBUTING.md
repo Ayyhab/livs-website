@@ -25,6 +25,7 @@ Their name is then shown in bold in publications automatically, as long as the B
 2. `area` must be an id from `src/config/areas.ts`. `team` lists team file names (without `.md`); a name that doesn't exist stops the build. People without a team file go in `otherLeads`.
 3. `summary` is the 1–2 lines on the card. The text below the `---` is the full description shown when the card is opened.
 4. Figure (optional): save it in `src/assets/projects/` and fill in `figure` with a short `alt` description.
+5. Not ready yet? Add `draft: true` and the project stays off the site until you remove it.
 
 An area with more projects than fit in a row becomes a carousel automatically.
 

@@ -16,7 +16,10 @@ The site hides anything missing (no brackets on the pages), so this list is the 
 ## Team
 
 - [ ] Bios, photos, research focus and links: Dr. Islam Osman, Ahmed Radwan, Dina Elkholy, Mahmoud Salem
-- [ ] Ahab: photo and LinkedIn
+- [ ] Ahab: replace the symposium photo crop with a proper headshot when there is one
+- [ ] Abdelrahman Abdou: figure and links for "Graph-Enhanced Transformer Tracking" (merged with Ahab's object tracking draft; team Abdelrahman, Omar, Dr. Shehata, Ahab)
+- [ ] StableFlow's lead "Abdelrahman Ahmed" (old deck): confirm whether this is Abdelrahman Ahmed Abdou; if so, link him in `stableflow.md`
+- [ ] Ahab: ADHD Assist paper link (IEEE Xplore not live yet); pages and DOI in `src/content/publications/ahab-masud-siddiqui.bib`; the site doesn't show "to appear"
 - [ ] Ahmed Elgazwy (added Dec 1): status and figure for his pedestrian-intent project; BibTeX for his T-ITS and ITSC papers. His FedDG and tracking projects were merged into the existing "Federated Domain Generalization" and "Robust Visual Object Tracking" cards instead of new cards; confirm with him
 - [ ] Two unmatched addresses on Dr. Shehata's list: confirm who they are (not added)
 - [ ] Alumni: none provided
@@ -54,6 +57,6 @@ The placeholder items were removed on Dec 1. Home hides "Recent news" until ther
 
 - [ ] Home and Team: Dr. Shehata's email, LinkedIn and CV (listed in `src/content/home.md` without a url)
 - [ ] Footer: a lab email address
-- [ ] Team: photos for Dr. Islam Osman, Ahmed Radwan, Dina Elkholy, Mahmoud Salem and Ahab (grey box for now); bios and links for the first four
+- [ ] Team: photos for Dr. Islam Osman, Ahmed Radwan, Dina Elkholy and Mahmoud Salem (grey box for now); bios and links for the first four
 - [ ] Team photos have different backgrounds (white studio, outdoors, grey). A matching set needs new photos or an agreed edit of the current ones
 - [ ] Project figures (no figure box is shown until one exists)

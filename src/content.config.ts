@@ -45,6 +45,7 @@ const projects = defineCollection({
       area: z.enum(areaIds),
       summary: z.string(),
       order: z.number().int(),
+      draft: z.boolean().default(false), // true keeps the project off the site until it is ready
       team: z.array(person).default([]), // people with a team file
       otherLeads: z.array(z.string()).default([]), // people without one
       status: z.enum(['Ongoing', 'Completed', 'Under review']).optional(),

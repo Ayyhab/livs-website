@@ -4,6 +4,7 @@ title: Project title
 area: aerial # an id from src/config/areas.ts
 summary: One or two lines shown on the card.
 order: 50 # position within its area, smallest first
+# draft: true # keeps the project off the site until it is ready
 team: # file names from src/content/team, without .md
   - firstname-lastname
 otherLeads: # people without a team file (optional)

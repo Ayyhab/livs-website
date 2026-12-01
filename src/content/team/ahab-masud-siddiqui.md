@@ -1,9 +1,11 @@
 ---
-name: 'Ahab Masud Siddiqui'
-role: 'Undergraduate Research Assistant'
+name: Ahab Masud Siddiqui
+role: BSc student (Computer Science Honours, Data Science minor), Undergraduate Research Assistant
 order: 90
+photo: ../../assets/team/ahab-masud-siddiqui.jpg
 links:
-  github: 'https://github.com/Ayyhab'
+  github: https://github.com/Ayyhab
+  linkedin: https://www.linkedin.com/in/ahab-masud-siddiqui-a128581b2/
 ---
 
-Third-year Computer Science (Honours) student with a Data Science minor. Works on AI research and maintains the lab website. Interested in LLMs, multi-agent systems and AI for education.
+Ahab is a third-year Computer Science student at UBC Okanagan and an undergraduate research assistant in the LIVS lab, where he works on object tracking. His research also covers LLMs and AI for accessible education, including an AI tutoring system built for students with ADHD.
