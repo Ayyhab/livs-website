@@ -84,11 +84,11 @@ Links: accent colour, 1px underline, 3px offset, hover accent-hover. Every inter
 - **Footer:** 1px top line, small muted text: copyright and department on the left, "Last updated [build date]" on the right.
 - **Links panel (Home):** grey, 16px radius, links stacked one per line under the director photo.
 - **Member card:** 4:5 photo (16px radius), Geist name, muted role, short bio (or `[Bio pending]`), small text links. No border, no shadow.
-- **Project card (carousel item):** 300px wide; 16:10 figure (16px radius), Geist title, 1–2 line description, a small "Read more" link, muted "Lead: … · Status". Clicking the card (or "Read more") swaps the short description for the full one in place; "Show less" closes it.
+- **Project card (carousel item):** a third of the column on desktop; 16:10 figure (16px radius), Geist title, 1–2 line description, a small "Read more" link, muted "Lead: … · Status". Clicking the card (or "Read more") swaps the short description for the full one in place; "Show less" closes it.
 - **Carousel (Projects):**
   - Every row of cards (each Projects area, and the Team members) uses it. The arrow buttons appear **only when the cards don't fit**, so a short row on a wide screen looks like a plain row, and on a phone it becomes a carousel.
   - Built on **native horizontal scrolling with CSS scroll-snap** (`overflow-x: auto; scroll-snap-type: x mandatory`), so touch swipe, trackpads and shift+scroll work with no library.
-  - The next card visibly **peeks** past the right edge so people can tell there's more.
+  - Rows show **whole cards only** (Projects: 3 on desktop, 2 on tablet, 1 on phone; Team: 4, 3, 1), never a cut-off card. The arrows and the count ("4 projects") show there is more, and each arrow click moves exactly one card.
   - Heading row: Geist section title, a muted count ("4 projects"), and **Previous / Next arrow buttons** on the right: real `<button>`s, 44×44px circles, 1px `--color-control-border`, ink chevron icon. Previous is dimmed at the start, Next at the end.
   - A small script (vanilla JS, a few lines) scrolls by one card per click. Without JS it's still a scrollable row.
   - Keyboard: the track is focusable (`tabindex="0"`) with an `aria-label` such as "Aerial Surveillance projects"; arrow keys scroll. Each card is a list item in a `<ul>`.

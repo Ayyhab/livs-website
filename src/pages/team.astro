@@ -45,7 +45,7 @@ const Bio = director ? (await render(director)).Content : undefined;
     id="members"
     title="Researchers and students"
     label="researchers and students"
-    card="13.5rem"
+    perView={4}
   >
     {members.map((member) => (
       <MemberCard member={member} />

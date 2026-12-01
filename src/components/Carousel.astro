@@ -1,5 +1,5 @@
 ---
-// A titled row of cards that scrolls sideways (scroll-snap, the next card peeking in).
+// A titled row of whole cards that scrolls sideways one card at a time (scroll-snap).
 // The arrow buttons only appear when the cards don't fit, so on a wide screen a short
 // row is a plain row, and on a phone it becomes a carousel. Without JavaScript it still
 // scrolls by touch, trackpad or shift + mouse wheel.
@@ -10,17 +10,17 @@ interface Props {
   title: string;
   count?: string; // e.g. "4 projects", shown after the title
   label: string; // names the row for screen readers, e.g. "Aerial Surveillance projects"
-  card: string; // card width, a CSS length
+  perView: number; // whole cards visible on a wide screen; one fewer on tablets, one on phones
 }
 
-const { id, title, count, label, card } = Astro.props;
+const { id, title, count, label, perView } = Astro.props;
 ---
 
 <section
   id={id}
   class="carousel"
   aria-labelledby={`${id}-title`}
-  style={`--card: ${card}`}
+  style={`--per-view: ${perView}`}
 >
   <div class="heading-row">
     <h2 id={`${id}-title`}>{title}</h2>
@@ -123,11 +123,13 @@ const { id, title, count, label, card } = Astro.props;
     cursor: default;
   }
 
-  /* The track stays inside the content column; card widths are set so the next card peeks in. */
+  /* Cards are sized to fill the column exactly, so no card is ever shown cut off. */
   .track {
+    --per: var(--per-view);
+    --gap: var(--space-7);
     display: flex;
     align-items: start;
-    gap: var(--space-7);
+    gap: var(--gap);
     padding-bottom: var(--space-4); /* room for the scrollbar below the cards */
     scrollbar-width: thin;
     scrollbar-color: var(--color-control-border) transparent;
@@ -137,7 +139,7 @@ const { id, title, count, label, card } = Astro.props;
   }
 
   .track > :global(li) {
-    flex: 0 0 min(var(--card), 80%); /* on phones, 80% leaves a peek of the next card */
+    flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
     scroll-snap-align: start;
   }
 
@@ -147,9 +149,16 @@ const { id, title, count, label, card } = Astro.props;
     }
   }
 
+  @media (max-width: 56rem) {
+    .track {
+      --per: max(1, var(--per-view) - 1);
+    }
+  }
+
   @media (max-width: 40rem) {
     .track {
-      gap: var(--space-5);
+      --per: 1;
+      --gap: var(--space-5);
     }
   }
 </style>
