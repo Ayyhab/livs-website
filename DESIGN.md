@@ -84,7 +84,7 @@ Links: accent colour, 1px underline, 3px offset, hover accent-hover. Every inter
 - **Footer:** 1px top line, small muted text: copyright and department on the left, "Last updated [build date]" on the right.
 - **Links panel (Home):** grey, 16px radius, links stacked one per line under the director photo.
 - **Member card:** 4:5 photo (16px radius), Geist name, muted role, short bio (or `[Bio pending]`), small text links. No border, no shadow.
-- **Project card (carousel item):** about 324px wide; 16:10 figure (16px radius), Geist title, 1–2 line description, a small "Read more" link, muted "Lead: … · Status". Clicking the card (or "Read more") swaps the short description for the full one in place; "Show less" closes it.
+- **Project card (carousel item):** 300px wide; 16:10 figure (16px radius), Geist title, 1–2 line description, a small "Read more" link, muted "Lead: … · Status". Clicking the card (or "Read more") swaps the short description for the full one in place; "Show less" closes it.
 - **Carousel (Projects):**
   - Every row of cards (each Projects area, and the Team members) uses it. The arrow buttons appear **only when the cards don't fit**, so a short row on a wide screen looks like a plain row, and on a phone it becomes a carousel.
   - Built on **native horizontal scrolling with CSS scroll-snap** (`overflow-x: auto; scroll-snap-type: x mandatory`), so touch swipe, trackpads and shift+scroll work with no library.

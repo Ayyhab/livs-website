@@ -123,22 +123,21 @@ const { id, title, count, label, card } = Astro.props;
     cursor: default;
   }
 
-  /* The track runs to the right edge of the window so the next card peeks in. */
+  /* The track stays inside the content column; card widths are set so the next card peeks in. */
   .track {
-    --bleed: calc(50vw - 50%);
     display: flex;
     align-items: start;
     gap: var(--space-7);
-    margin-inline-end: calc(-1 * var(--bleed));
-    padding-inline-end: var(--bleed);
-    padding-bottom: var(--space-4); /* room for the focus ring and scrollbar */
+    padding-bottom: var(--space-4); /* room for the scrollbar below the cards */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-control-border) transparent;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
   }
 
   .track > :global(li) {
-    flex: 0 0 min(var(--card), 78vw);
+    flex: 0 0 min(var(--card), 80%); /* on phones, 80% leaves a peek of the next card */
     scroll-snap-align: start;
   }
 
