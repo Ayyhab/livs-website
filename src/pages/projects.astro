@@ -19,12 +19,9 @@ const sections = areas
 <Base title="Projects">
   <div class="intro">
     <h1>Projects</h1>
-    <p>
-      Current and past research at LIVS, grouped by research area. Use the arrows or
-      scroll sideways to see more, and select a project to read its full description.
-    </p>
+    <p>Current and past research at LIVS, grouped by research area.</p>
     <nav aria-label="Research areas">
-      <ul class="area-links list-reset">
+      <ul class="area-links list-reset quiet-links">
         {sections.map((area) => (
           <li>
             <a href={`#${area.id}`}>{area.title}</a>

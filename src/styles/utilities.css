@@ -33,3 +33,13 @@
 .skip-link:focus-visible {
   transform: none;
 }
+
+/* Links grouped outside running text (link lists, card links): underline only on hover.
+   Links inside paragraphs keep their underline so they stand out from the text. */
+.quiet-links a {
+  text-decoration: none;
+}
+
+.quiet-links a:hover {
+  text-decoration: underline;
+}

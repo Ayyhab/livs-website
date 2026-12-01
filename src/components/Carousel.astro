@@ -128,8 +128,7 @@ const { id, title, count, label, perView } = Astro.props;
     --per: var(--per-view);
     --gap: var(--space-7);
     display: flex;
-    align-items: start;
-    gap: var(--gap);
+    gap: var(--gap); /* cards stretch to the same height */
     padding-bottom: var(--space-4); /* room for the scrollbar below the cards */
     scrollbar-width: thin;
     scrollbar-color: var(--color-control-border) transparent;

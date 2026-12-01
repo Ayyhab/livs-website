@@ -8,10 +8,11 @@ const format = (options: Intl.DateTimeFormatOptions) =>
 ---
 
 <footer>
-  <div class="container container-wide">
+  <div class="container container-wide quiet-links">
     <p>
-      © {format({ year: 'numeric' })} LIVS@UBCO · Department of Computer Science,
-      University of British Columbia, Okanagan · Kelowna, BC
+      © {format({ year: 'numeric' })} LIVS@UBCO ·{' '}
+      <a href="https://cmps.ok.ubc.ca/">Department of Computer Science</a>, University of
+      British Columbia, Okanagan · Kelowna, BC
     </p>
     <p>Last updated {format({ dateStyle: 'long' })}</p>
   </div>

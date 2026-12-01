@@ -30,7 +30,8 @@ Speed over learning: Claude writes everything. No [I WRITE] tasks, and no stoppi
 - `DESIGN.md` controls design; the brief controls scope and process. Build from the Figma v4 frames.
 - Hand-written CSS, Lucide icons only, no Open Props. npm and Node 26.13.1.
 - GitHub Pages for now, possibly UBC later, so the build stays host-agnostic (`SITE_URL`, `BASE_PATH`). Internal links must respect the base path.
-- Orange is `#A65F14` for contrast. The header stays white on scroll.
+- One accent colour (blue). The orange "Opportunities" label was dropped on Dec 1. The header stays white on scroll.
+- Missing content is hidden, not shown in brackets; `TODO-CONTENT.md` is the record of what is missing.
 - Pages stay `noindex` until Dr. Shehata approves the content.
 - No analytics, preview deploys, per-paper pages or full ARIA carousel pattern.
 - No subagents. Raw files go in `content-inbox/` (git-ignored). No personal emails in the repo.

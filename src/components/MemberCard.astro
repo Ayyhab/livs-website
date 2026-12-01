@@ -9,6 +9,7 @@ interface Props {
 const { member } = Astro.props;
 const { name, role, photo, links } = member.data;
 const { Content } = await render(member);
+const hasBio = Boolean(member.body?.trim());
 const labels = {
   website: 'Website',
   scholar: 'Scholar',
@@ -30,20 +31,62 @@ const shown = Object.entries(labels).flatMap(([key, label]) => {
   />
   <h3>{name}</h3>
   <p class="role">{role}</p>
-  <div class="bio">
-    <Content />
-  </div>
-  <p class="links">
-    {shown.length ? shown.map(({ label, url }) => <a href={url}>{label}</a>) : '[Links]'}
-  </p>
+  {hasBio && (
+    <>
+      <div class="bio">
+        <Content />
+      </div>
+      <button type="button" class="more" aria-expanded="false" hidden>
+        Read more
+      </button>
+    </>
+  )}
+  {shown.length > 0 && (
+    <p class="links quiet-links">
+      {shown.map(({ label, url }) => (
+        <a href={url}>{label}</a>
+      ))}
+    </p>
+  )}
 </li>
+
+<script>
+  // Bios are cut to two lines; "Read more" (or a click on the card) shows the rest.
+  // Without JavaScript the full bio shows.
+  for (const card of document.querySelectorAll<HTMLElement>('.card:has(.bio)')) {
+    const bio = card.querySelector<HTMLElement>('.bio')!;
+    const button = card.querySelector<HTMLButtonElement>('.more')!;
+    const text = bio.querySelector('p') ?? bio;
+    bio.classList.add('clamped');
+    if (text.scrollHeight <= text.clientHeight + 1) {
+      bio.classList.remove('clamped'); // short bio: nothing to expand
+      continue;
+    }
+    button.hidden = false;
+    card.dataset.expandable = 'true';
+    const toggle = () => {
+      const open = bio.classList.toggle('clamped') === false;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Show less' : 'Read more';
+    };
+    button.addEventListener('click', toggle);
+    card.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('a, button') || getSelection()?.toString()) return;
+      toggle();
+    });
+  }
+</script>
 
 <style>
   .card {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: var(--space-1);
-    max-width: 24rem;
+  }
+
+  .card[data-expandable='true'] {
+    cursor: pointer;
   }
 
   h3 {
@@ -56,9 +99,32 @@ const shown = Object.entries(labels).flatMap(([key, label]) => {
 
   .role,
   .bio,
-  .links {
+  .links,
+  .more {
     font-size: var(--text-secondary);
     line-height: var(--leading-ui);
+  }
+
+  .bio.clamped :global(p) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .more {
+    align-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .more:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
   }
 
   .links {

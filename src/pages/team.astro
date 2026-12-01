@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Carousel from '../components/Carousel.astro';
 import MemberCard from '../components/MemberCard.astro';
 import Photo from '../components/Photo.astro';
 
@@ -10,6 +9,14 @@ const director = team.find((member) => member.data.director);
 const members = team.filter((member) => !member.data.director);
 const alumni = (await getCollection('alumni')).sort((a, b) => b.data.year - a.data.year);
 const Bio = director ? (await render(director)).Content : undefined;
+// Missing links (email, CV) are left out until the team file has them.
+const directorLinks = director
+  ? [
+      { label: 'Website', url: director.data.links.website },
+      { label: 'Google Scholar', url: director.data.links.scholar },
+      { label: 'LinkedIn', url: director.data.links.linkedin },
+    ].filter((link) => link.url)
+  : [];
 ---
 
 <Base title="Team">
@@ -28,44 +35,38 @@ const Bio = director ? (await render(director)).Content : undefined;
         <h2 id="director">{director.data.name}</h2>
         <p class="role">{director.data.role}</p>
         <Bio />
-        <p class="links">
-          <span>[Email]</span>
-          {director.data.links.scholar ? (
-            <a href={director.data.links.scholar}>Google Scholar</a>
-          ) : (
-            <span>[Google Scholar]</span>
-          )}
-          <span>[CV (PDF)]</span>
-        </p>
+        {directorLinks.length > 0 && (
+          <p class="links quiet-links">
+            {directorLinks.map(({ label, url }) => (
+              <a href={url}>{label}</a>
+            ))}
+          </p>
+        )}
       </div>
     </section>
   )}
 
-  <Carousel
-    id="members"
-    title="Researchers and students"
-    label="researchers and students"
-    perView={4}
-  >
-    {members.map((member) => (
-      <MemberCard member={member} />
-    ))}
-  </Carousel>
+  <section aria-labelledby="members">
+    <h2 id="members">Researchers and students</h2>
+    <ul class="members list-reset">
+      {members.map((member) => (
+        <MemberCard member={member} />
+      ))}
+    </ul>
+  </section>
 
-  <section aria-labelledby="alumni">
-    <h2 id="alumni">Alumni</h2>
-    <ul class="alumni list-reset">
-      {alumni.length ? (
-        alumni.map(({ data }) => (
+  {alumni.length > 0 && (
+    <section aria-labelledby="alumni">
+      <h2 id="alumni">Alumni</h2>
+      <ul class="alumni list-reset">
+        {alumni.map(({ data }) => (
           <li>
             {data.name}, {data.degree}, {data.year}.{data.now && ` Now at ${data.now}.`}
           </li>
-        ))
-      ) : (
-        <li>[Alumni to be added]</li>
-      )}
-    </ul>
-  </section>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -73,8 +74,7 @@ const Bio = director ? (await render(director)).Content : undefined;
     margin-bottom: var(--space-8);
   }
 
-  /* "~" not "+": the carousel's script tag sits between the sections. */
-  .director ~ :global(section) {
+  .director ~ section {
     margin-top: var(--section-gap);
   }
 
@@ -106,6 +106,13 @@ const Bio = director ? (await render(director)).Content : undefined;
     font-size: 1rem;
   }
 
+  .members {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-9) var(--space-7);
+    margin-top: var(--space-7);
+  }
+
   .alumni {
     margin-top: var(--space-4);
   }
@@ -115,7 +122,17 @@ const Bio = director ? (await render(director)).Content : undefined;
     border-top: var(--border-hairline);
   }
 
+  @media (max-width: 56rem) {
+    .members {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 40rem) {
+    .members {
+      gap: var(--space-8) var(--space-5);
+    }
+
     .director {
       grid-template-columns: minmax(0, 1fr);
     }

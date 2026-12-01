@@ -12,7 +12,10 @@ const homeAreas = areas.filter((area) => area.showOnHome);
 const news = (await getCollection('news'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 5);
-const links: { label: string; url?: string }[] = home.links;
+// Links without a url (not provided yet) are left out.
+const links = (home.links as { label: string; url?: string }[]).filter(
+  (link) => link.url,
+);
 ---
 
 <Base>
@@ -21,10 +24,10 @@ const links: { label: string; url?: string }[] = home.links;
     <div class="text">
       <h1>{home.title}</h1>
       <Content />
-      <p class="note">{home.note}</p>
       <p>
         <strong>Opportunities</strong>: {home.opportunities}
       </p>
+      {home.note && <p class="note">{home.note}</p>}
     </div>
     <div class="side">
       <Photo
@@ -34,37 +37,46 @@ const links: { label: string; url?: string }[] = home.links;
         sizes="18.75rem"
         eager
       />
-      <ul class="panel list-reset">
-        {links.map(({ label, url }) => (
-          <li>{url ? <a href={url}>{label}</a> : label}</li>
-        ))}
-      </ul>
+      {links.length > 0 && (
+        <ul class="panel list-reset quiet-links">
+          {links.map(({ label, url }) => (
+            <li>
+              <a href={url}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </div>
 
   <section aria-labelledby="areas">
     <h2 id="areas">Research areas</h2>
-    <ul class="areas list-reset">
+    <ul class="areas list-reset quiet-links">
       {homeAreas.map((area) => (
         <li>
-          <h3>{area.title}</h3>
+          <h3>
+            <a href={withBase(`projects/#${area.id}`)}>{area.title}</a>
+          </h3>
           <p>{area.summary}</p>
         </li>
       ))}
     </ul>
   </section>
 
-  <section aria-labelledby="news">
-    <div class="heading-row">
-      <h2 id="news">Recent news</h2>
-      <a href={withBase('news/')}>All news</a>
-    </div>
-    <ul class="list-reset">
-      {news.map((entry) => (
-        <NewsRow item={entry.data} />
-      ))}
-    </ul>
-  </section>
+  {/* Hidden until there is real news. */}
+  {news.length > 0 && (
+    <section aria-labelledby="news">
+      <div class="heading-row quiet-links">
+        <h2 id="news">Recent news</h2>
+        <a href={withBase('news/')}>All news</a>
+      </div>
+      <ul class="list-reset">
+        {news.map((entry) => (
+          <NewsRow item={entry.data} />
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -104,7 +116,7 @@ const links: { label: string; url?: string }[] = home.links;
   }
 
   strong {
-    color: var(--color-highlight);
+    color: var(--color-ink);
   }
 
   section {

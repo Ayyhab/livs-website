@@ -8,7 +8,6 @@ team:
   - mahmoud-soliman
   - ahmed-elgazwy
 status: Completed
-statusNote: 'published outputs'
 ---
 
 Designs privacy-preserving distributed learning algorithms that allow multiple institutions to collaboratively train robust vision models without sharing raw local data. Using test-time expert fusion, shared content orchestration, and normalizing flows, these frameworks bridge statistical heterogeneity across decentralized clients.

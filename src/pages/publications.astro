@@ -8,18 +8,16 @@ const scholar = (await getEntry('team', 'mohamed-shehata'))?.data.links.scholar;
 ---
 
 <Base title="Publications">
-  <div class="title-row">
-    <h1>Publications</h1>
-    <div class="search" hidden>
-      <label for="pub-search">Search</label>
-      <input id="pub-search" type="search" placeholder="Title, author or venue" />
-    </div>
-  </div>
+  <h1>Publications</h1>
   <p class="lead">
     For the full list of publications, please visit Dr. Shehata's{' '}
-    {scholar ? <a href={scholar}>Google Scholar</a> : '[Google Scholar]'} page. Lab
-    members are shown in bold.
+    {scholar ? <a href={scholar}>Google Scholar</a> : 'Google Scholar'} page. Lab members
+    are shown in bold.
   </p>
+  <div class="search" hidden>
+    <label for="pub-search">Search</label>
+    <input id="pub-search" type="search" placeholder="Title, author or venue" />
+  </div>
   <p class="no-results" role="status"></p>
 
   {groups.map((group) => (
@@ -110,17 +108,10 @@ const scholar = (await getEntry('team', 'mohamed-shehata'))?.data.links.scholar;
 </script>
 
 <style>
-  .title-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: end;
-    gap: var(--space-6) var(--space-8);
-  }
-
   .search {
     display: grid;
-    width: min(18.75rem, 100%);
+    width: min(24rem, 100%);
+    margin-top: var(--space-6);
     color: var(--color-muted);
   }
 

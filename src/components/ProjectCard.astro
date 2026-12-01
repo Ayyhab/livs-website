@@ -19,28 +19,24 @@ const meta = [
 ---
 
 <li class="card" data-expandable={hasDescription}>
-  <Photo
-    src={figure?.src}
-    alt={figure?.alt ?? ''}
-    ratio="16 / 10"
-    sizes="20.25rem"
-    label="[Figure]"
-  />
+  {figure && <Photo src={figure.src} alt={figure.alt} ratio="16 / 10" sizes="20.25rem" />}
   <h3>{title}</h3>
   <p class="summary">{summary}</p>
-  {hasDescription && (
-    // Native disclosure: works by keyboard and without JavaScript.
-    <details>
-      <summary>
-        <span class="closed">Read more</span>
-        <span class="open">Show less</span>
-      </summary>
-      <div class="full">
-        <Content />
-      </div>
-    </details>
-  )}
-  {meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+  <div class="footer">
+    {hasDescription && (
+      // Native disclosure: works by keyboard and without JavaScript.
+      <details>
+        <summary>
+          <span class="closed">Read more</span>
+          <span class="open">Show less</span>
+        </summary>
+        <div class="full">
+          <Content />
+        </div>
+      </details>
+    )}
+    {meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+  </div>
 </li>
 
 <script>
@@ -71,6 +67,13 @@ const meta = [
     margin-top: var(--space-2);
   }
 
+  /* Cards in a row are the same height; this keeps "Read more" and "Lead" lines level. */
+  .footer {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: auto;
+  }
+
   .summary,
   .full {
     font-size: 1rem;
@@ -96,7 +99,6 @@ const meta = [
     align-self: start;
     color: var(--color-accent);
     font-size: var(--text-small);
-    text-decoration: underline;
     text-decoration-thickness: var(--link-underline-thickness);
     text-underline-offset: var(--link-underline-offset);
     list-style: none;
@@ -109,6 +111,7 @@ const meta = [
 
   summary:hover {
     color: var(--color-accent-hover);
+    text-decoration: underline;
   }
 
   details[open] .closed,

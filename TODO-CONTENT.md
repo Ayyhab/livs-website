@@ -1,6 +1,6 @@
 # Content still needed
 
-Everything shown in `[brackets]` or as a grey box on the site. Tick items off as they arrive.
+The site hides anything missing (no brackets on the pages), so this list is the only record of what is still needed. Tick items off as they arrive.
 
 ## Needs Dr. Shehata
 
@@ -44,5 +44,16 @@ Everything shown in `[brackets]` or as a grey box on the site. Tick items off as
 
 ## News
 
-- [ ] All news items: every entry in `src/content/news/placeholder-*.md` is a placeholder; delete those files once real news arrives
+The placeholder items were removed on Dec 1. Home hides "Recent news" until there is at least one item; the News page says news is coming.
+
+- [ ] Real news items with exact dates. Candidates already in our data, each needing a date: FedDG-MoE-NF and MetaMoA in the ICPR 2026 proceedings (online August 2026); FedWeaver and MKATrack at IEEE CCECE 2026; MoE² at AAAI 2026; DAS-MI at the ECCV 2026 Workshops; new team members joining
+- [ ] The "TOK-CSES" paper suggested by a reviewer: no details in any file we have
 - [ ] Archived news from the old site (through November 2022)
+
+## Hidden until provided
+
+- [ ] Home and Team: Dr. Shehata's email, LinkedIn and CV (listed in `src/content/home.md` without a url)
+- [ ] Footer: a lab email address
+- [ ] Team: photos for Dr. Islam Osman, Ahmed Radwan, Dina Elkholy, Mahmoud Salem and Ahab (grey box for now); bios and links for the first four
+- [ ] Team photos have different backgrounds (white studio, outdoors, grey). A matching set needs new photos or an agreed edit of the current ones
+- [ ] Project figures (no figure box is shown until one exists)
