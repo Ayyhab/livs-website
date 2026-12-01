@@ -140,6 +140,11 @@ const { id, title, count, label, perView } = Astro.props;
     scroll-snap-type: x mandatory;
   }
 
+  /* While a card is open, the others keep their own height instead of stretching to it. */
+  .track:has(:global(details[open])) {
+    align-items: flex-start;
+  }
+
   .track > :global(li) {
     flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
     scroll-snap-align: start;

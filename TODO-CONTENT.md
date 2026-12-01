@@ -27,7 +27,8 @@ The site hides anything missing (no brackets on the pages), so this list is the 
 
 ## Projects
 
-- [ ] Figures for all 20 projects (poster images may be usable once rights are checked)
+- [ ] Figures: 11 of 23 projects have one (10 from Dr. Shehata's LEAVES poster deck, shown when a card is opened). Still none for 3D Surface Reconstruction, Autonomous Systems, ASEA, DAS-MI, DST, Federated DG, Graph-Enhanced Transformer Tracking, BC Cancer foundation models, PEDG, Pedestrian Crossing-Intent, Robust Visual Object Tracking, StableFlow. Poster1/Poster2 only have team headshots, so they were not used
+- [ ] Check rights for three poster images that look third-party: Early Detection of Cancer (mammograms; the slide credits news.mit.edu), AI QC for CT/MRI (Siemens scanner photo), Traffic Monitoring (looks like stock art). Replace them if the lab can't use them
 - [ ] Status for the 11 deck projects without one (StableFlow, CORONA-Net, Early Detection of Cancer, AI QC for CT/MRI, Hand Hygiene, Visionary Farming, FireDet-Net, Traffic Monitoring, Retail Tracking, Supernova Remnants, Credit Risk); also the BC Cancer and PEDG projects
 - [ ] DST and ASEA show "Under review" without a venue; confirm with Ahmad before naming TMLR or AAAI 2027
 - [ ] DAS-MI links ("will add once public")

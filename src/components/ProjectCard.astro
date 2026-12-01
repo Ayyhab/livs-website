@@ -32,7 +32,7 @@ const meta = [
         <div class="full">
           {/* The figure sits in the full description so every card face is plain text. */}
           {figure && (
-            <Photo src={figure.src} alt={figure.alt} ratio="16 / 10" sizes="20.25rem" />
+            <Photo src={figure.src} alt={figure.alt} ratio="auto" sizes="20.25rem" />
           )}
           <Content />
         </div>
@@ -92,6 +92,11 @@ const meta = [
 
   .full {
     margin-top: var(--space-2);
+  }
+
+  /* Figures keep their own shape: many are diagrams that a crop would cut. */
+  .full :global(.photo) {
+    height: auto;
   }
 
   summary {
