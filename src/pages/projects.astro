@@ -5,8 +5,11 @@ import Carousel from '../components/Carousel.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { areas } from '../config/areas';
 
+// Current work first: completed projects go after the rest, each group by `order`.
+const done = (p: { data: { status?: string } }) =>
+  p.data.status === 'Completed' ? 1 : 0;
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order,
+  (a, b) => done(a) - done(b) || a.data.order - b.data.order,
 );
 const names = new Map(
   (await getCollection('team')).map(({ id, data }) => [id, data.name]),

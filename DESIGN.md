@@ -18,7 +18,7 @@ Text-first, lots of white space, bold clear headings. It should feel like a well
 Never use:
 - Pill chips, badge tags, "eyebrow" labels above headings
 - Boxed sections, drop shadows, glassmorphism, nested cards
-- Tinted icon squares above headings, emoji, decorative icons
+- Tinted icon squares above headings, emoji, decorative icons (one exception: the grey area-icon tile on project cards without a figure, see section 4)
 - Gradients, glows, blurred colour blobs, background patterns
 - Hero sections with big CTA buttons ("Get started", "Learn more")
 - Auto-playing carousels, scroll-triggered animations, parallax
@@ -83,7 +83,7 @@ Links: accent colour, 1px underline, 3px offset, hover accent-hover. Links insid
 - **Footer:** 1px top line, small muted text: copyright and department on the left, "Last updated [build date]" on the right.
 - **Links panel (Home):** grey, 16px radius, links stacked one per line under the director photo. Only links that exist are listed.
 - **Member card:** 4:5 photo (16px radius), Geist name, muted role, bio cut to two lines with "Read more" (or a click on the card) for the rest, small text links. A missing photo is a plain grey box; a missing bio or links are left out. No border, no shadow.
-- **Project card (carousel item):** a third of the column on desktop; a 16:10 figure box at the top of every card (16px radius, the image shown whole on the photo grey, or a plain grey box until the project has one), Geist title, 1–2 line description, a small "Read more" link, muted "Lead: … · Status". Clicking the card (or "Read more") swaps the short description for the full one in place; "Show less" closes it. Cards in a row are the same height, with "Read more" and the Lead line at the bottom.
+- **Project card (carousel item):** a third of the column on desktop; a 16:10 figure box at the top of every card (16px radius, the image shown whole on the photo grey, or, until the project has one, a grey tile with its research area's line icon in muted grey: drone, heartbeat, sprout, people, scan, shapes), Geist title, 1–2 line description, a small "Read more" link, muted "Lead: … · Status". Clicking the card (or "Read more") swaps the short description for the full one in place; "Show less" closes it. Cards in a row are the same height, with "Read more" and the Lead line at the bottom. Within an area, ongoing and unlabelled projects come first and completed ones last, each group by its `order` number.
 - **Carousel (Projects):**
   - Every Projects area uses it. The arrow buttons appear **only when the cards don't fit**, so a short row on a wide screen looks like a plain row, and on a phone it becomes a carousel.
   - Built on **native horizontal scrolling with CSS scroll-snap** (`overflow-x: auto; scroll-snap-type: x mandatory`), so touch swipe, trackpads and shift+scroll work with no library.
