@@ -10,7 +10,7 @@ interface Props {
 const { project, names } = Astro.props;
 const { title, summary, team, otherLeads, status, statusNote, figure } = project.data;
 const { Content } = await render(project);
-const hasMore = Boolean(project.body?.trim() || figure);
+const hasMore = Boolean(project.body?.trim());
 const leads = [...team.map((ref) => names.get(ref.id) ?? ref.id), ...otherLeads];
 const meta = [
   leads.length ? `Lead: ${leads.join(', ')}` : '',
@@ -19,6 +19,13 @@ const meta = [
 ---
 
 <li class="card" data-expandable={hasMore}>
+  {/* Every card has the same figure box; a grey box until the project has an image. */}
+  <Photo
+    src={figure?.src}
+    alt={figure?.alt ?? ''}
+    ratio="16 / 10"
+    sizes="(max-width: 40rem) 100vw, (max-width: 56rem) 50vw, 20.25rem"
+  />
   <h3>{title}</h3>
   <p class="summary">{summary}</p>
   <div class="footer">
@@ -30,10 +37,6 @@ const meta = [
           <span class="open">Show less</span>
         </summary>
         <div class="full">
-          {/* The figure sits in the full description so every card face is plain text. */}
-          {figure && (
-            <Photo src={figure.src} alt={figure.alt} ratio="auto" sizes="20.25rem" />
-          )}
           <Content />
         </div>
       </details>
@@ -94,9 +97,10 @@ const meta = [
     margin-top: var(--space-2);
   }
 
-  /* Figures keep their own shape: many are diagrams that a crop would cut. */
-  .full :global(.photo) {
-    height: auto;
+  /* Shown whole, not cropped: many figures are diagrams. */
+  .card :global(.photo) {
+    object-fit: contain;
+    margin-bottom: var(--space-2);
   }
 
   summary {
