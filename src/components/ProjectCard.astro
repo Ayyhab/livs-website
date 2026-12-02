@@ -22,7 +22,7 @@ const meta = [
 ].filter(Boolean);
 ---
 
-<li class="card" data-expandable={hasMore}>
+<li class="card lift" data-expandable={hasMore}>
   {/* Every card has the same 16:10 figure box, so rows line up. */}
   {figure ? (
     <Photo
@@ -115,6 +115,28 @@ const meta = [
   .card :global(.photo),
   .tile {
     margin-bottom: var(--space-2);
+  }
+
+  .tile :global(svg) {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card:hover .tile :global(svg) {
+      transform: scale(1.1);
+    }
+
+    /* The full description fades in when a card opens. */
+    details[open] .full {
+      animation: reveal var(--duration-base) var(--ease-out);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
 
   .tile {

@@ -1,6 +1,6 @@
 ---
 name: 'Dr. Mohamed Shehata'
-role: 'Lab Director · Professor, Computer Science · Ph.D., P.Eng., SIEEE'
+role: 'Technical Director, LIVS@UBCO · Professor, Computer Science · Ph.D., P.Eng., SIEEE'
 order: 0
 director: true
 photo: '../../assets/team/mohamed-shehata.jpg'

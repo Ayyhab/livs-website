@@ -5,7 +5,7 @@ The site hides anything missing (no brackets on the pages), so this list is the 
 ## Needs Dr. Shehata
 
 - [ ] Approve the Home intro text (`src/content/home.md`); it is marked as a draft on the page
-- [ ] Title: the site says "Professor"; his slide says "Associate Professor"
+- [ ] Title: the site says "Professor" (his Nov 2026 email signature); his 2023 slide says "Associate Professor". Kept "Professor" until he confirms. The "Technical Director, LIVS@UBCO" label comes from the slide
 - [ ] UBC email, LinkedIn and CV (PDF) for Home and Team
 - [ ] Approve the "Core Vision Methods" area (shown on Projects, hidden on Home)
 - [ ] Exact blue, UBC branding, hosting

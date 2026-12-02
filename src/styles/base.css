@@ -29,6 +29,18 @@ html {
   html {
     scroll-behavior: smooth;
   }
+
+  /* Each page's content fades up once as it loads (never on scroll). */
+  main {
+    animation: enter var(--duration-enter) var(--ease-out) both;
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
 }
 
 body {

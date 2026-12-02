@@ -36,10 +36,27 @@
 
 /* Links grouped outside running text (link lists, card links): underline only on hover.
    Links inside paragraphs keep their underline so they stand out from the text. */
+/* The underline draws in from the left on hover instead of popping in. */
 .quiet-links a {
   text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-size var(--duration-base) var(--ease-out);
 }
 
 .quiet-links a:hover {
-  text-decoration: underline;
+  background-size: 100% 1px;
+}
+
+/* A card that rises slightly under the pointer (or when something in it has keyboard focus). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .lift:hover,
+  .lift:focus-within {
+    transform: translateY(var(--lift));
+  }
 }

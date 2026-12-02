@@ -121,6 +121,24 @@ const { id, title, count, label, perView } = Astro.props;
     cursor: pointer;
   }
 
+  .controls button {
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .controls button:not([aria-disabled='true']):hover {
+    border-color: var(--color-ink);
+    background: var(--color-panel);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .controls button:not([aria-disabled='true']):active {
+      transform: scale(0.94);
+    }
+  }
+
   .controls button[aria-disabled='true'] {
     opacity: 0.4;
     cursor: default;
@@ -133,6 +151,9 @@ const { id, title, count, label, perView } = Astro.props;
     display: flex;
     gap: var(--gap); /* cards stretch to the same height */
     padding-bottom: var(--space-4); /* room for the scrollbar below the cards */
+    /* Room above for a card's hover lift, which the scrolling row would otherwise clip. */
+    padding-top: var(--space-2);
+    margin-top: calc(-1 * var(--space-2));
     scrollbar-width: thin;
     scrollbar-color: var(--color-control-border) transparent;
     overflow-x: auto;
