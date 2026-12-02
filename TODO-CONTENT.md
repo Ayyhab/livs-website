@@ -15,7 +15,7 @@ The site hides anything missing (no brackets on the pages), so this list is the 
 
 ## Team
 
-- [ ] Bios, photos, research focus and links: Dr. Islam Osman, Ahmed Radwan, Dina Elkholy, Mahmoud Salem
+- [ ] Bios, photos, research focus and links: Dr. Islam Osman, Ahmed Radwan, Dina Elkholy
 - [ ] Ahab: replace the symposium photo crop with a proper headshot when there is one
 - [ ] Abdelrahman Abdou: figure and links for "Graph-Enhanced Transformer Tracking" (merged with Ahab's object tracking draft; team Abdelrahman, Omar, Dr. Shehata, Ahab)
 - [ ] StableFlow's lead "Abdelrahman Ahmed" (old deck): confirm whether this is Abdelrahman Ahmed Abdou; if so, link him in `stableflow.md`
@@ -39,6 +39,8 @@ The site hides anything missing (no brackets on the pages), so this list is the 
 
 ## Publications
 
+- [ ] Mahmoud Salem: BibTeX for the two student-engagement papers; status and a figure for his two projects
+
 - [ ] Full lab list (BibTeX or Google Scholar export); only Omar's 15 entries are in
 - [ ] Mahmoud and Ahmad: BibTeX
 - [ ] FedDG-MoE-NF and MetaMoA show 2027 (Springer citation year; online August 2026); confirm
@@ -58,6 +60,6 @@ The placeholder items were removed on Dec 1. Home hides "Recent news" until ther
 
 - [ ] Home and Team: Dr. Shehata's email, LinkedIn and CV (listed in `src/content/home.md` without a url)
 - [ ] Footer: a lab email address
-- [ ] Team: photos for Dr. Islam Osman, Ahmed Radwan, Dina Elkholy and Mahmoud Salem (grey box for now); bios and links for the first four
+- [ ] Team: photos for Dr. Islam Osman, Ahmed Radwan, and Dina Elkholy (grey box for now), and their bios and links
 - [ ] Team photos have different backgrounds (white studio, outdoors, grey). A matching set needs new photos or an agreed edit of the current ones
 - [ ] Project figures (no figure box is shown until one exists)
