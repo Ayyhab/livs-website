@@ -105,9 +105,14 @@
   --focus-offset: 2px;
 
   /* ---------- Motion -------------------------------------------------------
-     Kept tiny on purpose: only link hover colour fades. */
-  --duration-fast: 150ms;
+     Small and quick: colour fades, a short lift on hover, a soft page entrance.
+     Movement only runs when the visitor hasn't asked for reduced motion. */
+  --duration-fast: 150ms; /* colour changes, underlines */
+  --duration-base: 250ms; /* card lift, image zoom, opening a card */
+  --duration-enter: 450ms; /* page entrance */
   --ease-standard: ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* fast start, gentle stop */
+  --lift: -6px; /* how far a card rises on hover */
 }
 
 /* People who set "reduce motion" in their OS get no transitions at all. */

@@ -22,6 +22,7 @@ Never use:
 - Gradients, glows, blurred colour blobs, background patterns
 - Hero sections with big CTA buttons ("Get started", "Learn more")
 - Auto-playing carousels, scroll-triggered animations, parallax
+- Shadows or glows on hover; bounce, spring or attention-seeking motion
 - Fake stats, testimonials, lorem ipsum
 - Inter, the Tailwind default palette (indigo/violet), shadcn default styling
 
@@ -97,6 +98,17 @@ Links: accent colour, 1px underline, 3px offset, hover accent-hover. Links insid
 - **News row:** fixed-width muted date column (~140px), then text; 1px line above.
 - **Year section (News):** native `<details>`/`<summary>`, Geist year title with an ink chevron; the current year is open by default.
 - **Search field (Publications):** bottom border only, small "Search" label, filters the list live as you type.
+
+### Motion
+
+Small, quick and quiet. Tokens: `--duration-fast` 150ms (colour), `--duration-base` 250ms (lift, reveal), `--duration-enter` 450ms (page entrance), `--ease-out`.
+
+- Page content fades up 8px once as each page loads. Never on scroll.
+- Member and project cards rise 6px on hover or when something inside has keyboard focus. No shadow, no scaling of photos (a scaled photo would spill past the carousel edges). On a project card's icon tile, the icon grows 10%.
+- Link groups outside running text (nav, card links, footer, area links) draw their underline in from the left on hover.
+- Opening a project card or a News year fades its content in; the News chevron turns.
+- Carousel arrows: on hover, ink border and panel-grey fill; a slight press when clicked.
+- Everything that moves is off under `prefers-reduced-motion: reduce`, and the hover lift only applies on devices with a pointer that can hover.
 
 ## 5. Pages
 

@@ -80,6 +80,23 @@ if (archived.length) {
     display: none;
   }
 
+  summary :global(svg) {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] ul {
+      animation: reveal var(--duration-base) var(--ease-out);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
   details[open] summary :global(svg) {
     transform: rotate(90deg);
   }

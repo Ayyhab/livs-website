@@ -90,8 +90,18 @@ const links = pages.map(({ label, path }) => {
     font-weight: var(--weight-light);
   }
 
+  nav a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      background-size var(--duration-base) var(--ease-out);
+  }
+
+  /* The underline draws in from the left. */
   nav a:hover {
     color: var(--color-ink);
+    background-size: 100% 1px;
   }
 
   nav a[aria-current='page'] {
